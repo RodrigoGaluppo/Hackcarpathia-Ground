@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Grounded — Product Research & Design</title>
+<link rel="stylesheet" href="shared.css" />
+<link rel="stylesheet" href="case.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-mark"></div>
+      <span>Grounded</span>
+    </div>
+    <div class="nav-links">
+      <a href="#product">Product</a>
+      <a href="#who">Who it's for</a>
+      <a href="#system">System</a>
+      <a href="#screens">Screens</a>
+      <a href="#economy">Economy</a>
+      <a href="#safety">Safety</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+    <a class="nav-cta" href="prototype.html">Open prototype →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Product research · Case study · 2026</div>
+      <h1>A calm companion for the 2am brain.</h1>
+      <p class="lede">
+        Grounded is a mobile-first wellbeing app for young adults living with anxiety — built around <em>Groundy</em>, a soft, responsive orb that learns your patterns and meets you where you are. Not a diagnosis. Not a silver bullet. Just a place to land.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn-dark" href="prototype.html">Try the prototype</a>
+        <a class="btn-ghost" href="#system">Read the system</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="n">22</span><span class="l">screens designed</span></div>
+        <div><span class="n">6</span><span class="l">core flows</span></div>
+        <div><span class="n">3</span><span class="l">sensing tiers</span></div>
+        <div><span class="n">0</span><span class="l">data leaves device</span></div>
+      </div>
+    </div>
+    <div class="hero-orb">
+      <div class="orb-bg-ring ring-a"></div>
+      <div class="orb-bg-ring ring-b"></div>
+      <div class="orb-bg-ring ring-c"></div>
+      <div class="orb" style="width:260px;height:260px"></div>
+      <div class="orb-label">Groundy</div>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span>★ Mobile-first web app</span>
+    <span>★ On-device AI</span>
+    <span>★ Wearable optional</span>
+    <span>★ Built for teens & young adults</span>
+  </div>
+</header>
+
+<!-- PRODUCT IN ONE BREATH -->
+<section id="product" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">01 · In one breath</span>
+      <h2 class="serif-h">What Grounded is, honestly.</h2>
+    </div>
+    <div class="three-col">
+      <div class="col-card">
+        <div class="col-mark">✳</div>
+        <h3>It's a wellness app.</h3>
+        <p>Daily check-ins, journaling, voice notes, breathing. The basics done thoughtfully, with none of the guilt-tripping streak design of Duolingo.</p>
+      </div>
+      <div class="col-card">
+        <div class="col-mark">◈</div>
+        <h3>It's a quiet game.</h3>
+        <p>Groundy reflects how you're doing. Healthy actions earn Sparks. You spend them on moods, themes, and little accessories. Never on "pro" features.</p>
+      </div>
+      <div class="col-card">
+        <div class="col-mark">◉</div>
+        <h3>It's a first-aid kit.</h3>
+        <p>When the wave hits, Grounded has tools that <em>actually work</em> in a panic — cold protocol, focus dots, paced breathing, a text to your person.</p>
+      </div>
+    </div>
+    <div class="honest-strip">
+      <span class="label">What Grounded is NOT</span>
+      <p>Not therapy. Not a medical device. Not a diagnosis tool. Not a replacement for crisis services. Not monetizing your sadness with ads or data sales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="who" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">02 · Who it's for</span>
+      <h2 class="serif-h">Three people we keep in mind.</h2>
+      <p class="sub">Young adults 16–26 with lived experience of anxiety — the people we've been designing <em>with</em>, not just <em>for</em>.</p>
+    </div>
+    <div class="persona-grid">
+      <article class="persona">
+        <div class="p-avatar" style="background:linear-gradient(135deg,#FDE68A,#F59E0B)">M</div>
+        <div class="p-head">
+          <h3>Maya</h3>
+          <span class="p-meta">19 · college sophomore · Chicago</span>
+        </div>
+        <p class="p-quote">"I'm fine until I'm not. Then I can't find my breath fast enough."</p>
+        <dl class="p-dl">
+          <dt>Anxiety shape</dt><dd>Panic spikes before exams, social events, phone calls. Sunday night dread.</dd>
+          <dt>Owns</dt><dd>iPhone 13, Apple Watch (birthday gift)</dd>
+          <dt>Has tried</dt><dd>Calm (too generic), therapy (helpful but monthly), TikTok tips (hit or miss)</dd>
+          <dt>What she needs</dt><dd>A tool that's there in the moment, not a library of content.</dd>
+        </dl>
+      </article>
+      <article class="persona">
+        <div class="p-avatar" style="background:linear-gradient(135deg,#A5F3FC,#0891B2)">D</div>
+        <div class="p-head">
+          <h3>Dev</h3>
+          <span class="p-meta">22 · first job · remote · Bangalore</span>
+        </div>
+        <p class="p-quote">"I think I've been anxious for so long I forgot what baseline feels like."</p>
+        <dl class="p-dl">
+          <dt>Anxiety shape</dt><dd>Background hum. Sleep problems. Doomscrolling. Rumination at night.</dd>
+          <dt>Owns</dt><dd>Android mid-range, no wearable</dd>
+          <dt>Has tried</dt><dd>Pirated Headspace, Reddit, deleted everything after a bad week</dd>
+          <dt>What he needs</dt><dd>Something that works phone-only, respects his data, doesn't nag.</dd>
+        </dl>
+      </article>
+      <article class="persona">
+        <div class="p-avatar" style="background:linear-gradient(135deg,#DDD6FE,#7C3AED)">J</div>
+        <div class="p-head">
+          <h3>Jamie</h3>
+          <span class="p-meta">16 · high school junior · Lisbon</span>
+        </div>
+        <p class="p-quote">"I can't talk to my parents about this. Not yet."</p>
+        <dl class="p-dl">
+          <dt>Anxiety shape</dt><dd>Social anxiety, school refusal mornings, perfectionism loops.</dd>
+          <dt>Owns</dt><dd>Hand-me-down iPhone, fitness band</dd>
+          <dt>Has tried</dt><dd>Nothing — scared of being labeled</dd>
+          <dt>What they need</dt><dd>Private, cute, non-clinical. Language that doesn't feel like a health form.</dd>
+        </dl>
+      </article>
+    </div>
+
+    <div class="jtbd">
+      <span class="label">Jobs to be done</span>
+      <div class="jtbd-grid">
+        <div class="jtbd-card">
+          <span class="jm">01</span>
+          <p>When my chest tightens and my brain races, help me <b>get through the next 10 minutes</b> without spiraling.</p>
+        </div>
+        <div class="jtbd-card">
+          <span class="jm">02</span>
+          <p>When I feel a vague bad, help me <b>name what I'm feeling</b> so it becomes something I can work with.</p>
+        </div>
+        <div class="jtbd-card">
+          <span class="jm">03</span>
+          <p>When I'm doing okay, help me <b>build quiet habits</b> that make the bad days shorter.</p>
+        </div>
+        <div class="jtbd-card">
+          <span class="jm">04</span>
+          <p>Over time, help me <b>see my own patterns</b> so I can make better decisions about my life.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section id="system" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">03 · System architecture</span>
+      <h2 class="serif-h">A hybrid brain. Not a chatbot.</h2>
+      <p class="sub">Continuous LLMs burn battery, break privacy, and hallucinate at the worst moments. Grounded uses small, fast, local math for the always-on parts, and reserves on-device AI for moments that deserve language.</p>
+    </div>
+
+    <div class="arch">
+      <!-- Signals layer -->
+      <div class="arch-layer">
+        <div class="arch-label">Signals in</div>
+        <div class="arch-nodes">
+          <div class="node"><span class="dot sky"></span> Check-ins</div>
+          <div class="node"><span class="dot sky"></span> Journal text</div>
+          <div class="node"><span class="dot sky"></span> Voice tone</div>
+          <div class="node"><span class="dot sky"></span> Screen patterns</div>
+          <div class="node hw"><span class="dot indigo"></span> HR / HRV</div>
+          <div class="node hw"><span class="dot indigo"></span> Sleep stages</div>
+          <div class="node hw"><span class="dot indigo"></span> Steps / activity</div>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none" width="100%" height="40">
+          <path d="M 50 0 L 200 40 L 350 0" stroke="#CBD5E1" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+
+      <!-- Processing layer -->
+      <div class="arch-layer two">
+        <div class="arch-brain deterministic">
+          <span class="tag">Always-on · Deterministic</span>
+          <h4>CalmScore Engine</h4>
+          <p>Lightweight rules + Bayesian updates. Scores calm 0–100 every few minutes. Under 1% battery per day. Works offline.</p>
+          <ul>
+            <li>Baseline deviation detection</li>
+            <li>Time-of-day priors (Sunday-night effect)</li>
+            <li>Confidence weighting by tier</li>
+            <li>Pattern memory (per-user normal)</li>
+          </ul>
+        </div>
+        <div class="arch-brain ai">
+          <span class="tag">On-demand · On-device AI</span>
+          <h4>Coach & Memory</h4>
+          <p>Small local language model (~1B params) wakes only for journaling summaries, coach chat, and weekly reflections.</p>
+          <ul>
+            <li>RAG over your private diary embeddings</li>
+            <li>Tone-aware conversational reframing</li>
+            <li>Weekly pattern insights you can accept or dismiss</li>
+            <li>Never sends data to a server, ever.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="arch-arrows">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none" width="100%" height="40">
+          <path d="M 100 0 L 200 40 L 300 0" stroke="#CBD5E1" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+
+      <!-- Output layer -->
+      <div class="arch-layer">
+        <div class="arch-label">Experience out</div>
+        <div class="arch-nodes">
+          <div class="node out"><span class="dot sky"></span> Groundy mood</div>
+          <div class="node out"><span class="dot sky"></span> Calm score</div>
+          <div class="node out"><span class="dot indigo"></span> Soft nudges</div>
+          <div class="node out"><span class="dot rose"></span> SOS surface</div>
+          <div class="node out"><span class="dot sky"></span> Coach replies</div>
+          <div class="node out"><span class="dot indigo"></span> Weekly insights</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sensing tiers -->
+    <div class="tiers">
+      <h3 class="serif-h small">Three ways to use Grounded.</h3>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-head"><span class="t">Tier 1</span><span class="h">Phone-only</span></div>
+          <p class="tier-p">Self-reports, diary, voice, screen patterns.</p>
+          <div class="tier-conf">
+            <span class="cb"><i style="width:40%"></i></span>
+            <span class="cl">Low confidence, always-on</span>
+          </div>
+          <ul class="tier-ul">
+            <li>Works on any phone</li>
+            <li>No hardware ask</li>
+            <li>Free baseline forever</li>
+          </ul>
+        </div>
+        <div class="tier-card mid">
+          <div class="tier-head"><span class="t">Tier 2</span><span class="h">Fitness band</span></div>
+          <p class="tier-p">+ retrospective sleep, steps, resting HR, passive stress.</p>
+          <div class="tier-conf">
+            <span class="cb"><i style="width:65%"></i></span>
+            <span class="cl">Medium confidence, baseline-aware</span>
+          </div>
+          <ul class="tier-ul">
+            <li>Mi Band, Fitbit, Garmin</li>
+            <li>Daily sync, not real-time</li>
+            <li>Better pattern insights</li>
+          </ul>
+        </div>
+        <div class="tier-card high">
+          <div class="tier-head"><span class="t">Tier 3</span><span class="h">Smart watch</span></div>
+          <p class="tier-p">+ live HR, HRV-ish signals, breathing, rich recovery.</p>
+          <div class="tier-conf">
+            <span class="cb"><i style="width:88%"></i></span>
+            <span class="cl">High confidence, real-time SOS</span>
+          </div>
+          <ul class="tier-ul">
+            <li>Apple Watch, Pixel Watch</li>
+            <li>Silent SOS prompts via haptics</li>
+            <li>Spike detection under 30s</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALM SCORE LOGIC -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">04 · Under the hood</span>
+      <h2 class="serif-h">How CalmScore actually works.</h2>
+      <p class="sub">A tiny, transparent rule engine — not a black-box model. We can show a user exactly why a score changed.</p>
+    </div>
+
+    <div class="calc-split">
+      <div class="calc-left">
+        <pre class="pseudo"><span class="c">// Pseudocode — runs every 2 min on device</span>
+<span class="k">function</span> <span class="fn">calmScore</span>(user) {
+  <span class="k">let</span> base = <span class="n">70</span>
+
+  <span class="c">// Physiological deviation from baseline</span>
+  <span class="k">if</span> (tier ≥ <span class="n">2</span>) {
+    base += zScore(hr, baseline.hr)     × <span class="n">-8</span>
+    base += zScore(hrv, baseline.hrv)   × <span class="n">+6</span>
+  }
+
+  <span class="c">// Self-report lag</span>
+  base += hoursSinceCheckin &gt; <span class="n">24</span> ? <span class="n">-4</span> : <span class="n">0</span>
+
+  <span class="c">// Sleep debt (rolling 3-night)</span>
+  base += sleepDebt(user) × <span class="n">-2</span>
+
+  <span class="c">// Behavioral signals</span>
+  base += screenDoomscroll(user) × <span class="n">-3</span>
+  base += coping.completedToday × <span class="n">+5</span>
+
+  <span class="c">// Time-of-day priors</span>
+  base += sundayNightPrior(now) × <span class="n">-3</span>
+
+  <span class="k">return</span> clamp(base, <span class="n">0</span>, <span class="n">100</span>)
+}</pre>
+      </div>
+      <div class="calc-right">
+        <div class="calc-card">
+          <span class="label">Outputs</span>
+          <div class="outs">
+            <div class="out-row"><span class="k">calm 0–100</span><span class="v">drives Groundy mood</span></div>
+            <div class="out-row"><span class="k">confidence 0–1</span><span class="v">tier-dependent</span></div>
+            <div class="out-row"><span class="k">delta_15m</span><span class="v">spike detection</span></div>
+            <div class="out-row"><span class="k">primary_driver</span><span class="v">shown to user</span></div>
+          </div>
+        </div>
+        <div class="calc-card">
+          <span class="label">Thresholds</span>
+          <div class="outs">
+            <div class="out-row"><span class="k">&lt; 40 &amp; δ &lt; -20</span><span class="v rose">Offer SOS</span></div>
+            <div class="out-row"><span class="k">&lt; 55</span><span class="v amber">Soft nudge</span></div>
+            <div class="out-row"><span class="k">55–85</span><span class="v sky">Ambient</span></div>
+            <div class="out-row"><span class="k">&gt; 85 · 5 days</span><span class="v emerald">Level up</span></div>
+          </div>
+        </div>
+        <div class="calc-card tip">
+          <b>Why not an LLM here?</b>
+          <p>Battery (~1% vs ~30%/day). Privacy (no cloud needed). Transparency (we can show the user the math). Reliability (works in a panic when the internet doesn't).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section id="screens" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">05 · Screens</span>
+      <h2 class="serif-h">The five rooms of the app.</h2>
+      <p class="sub">Each screen has one job. Every pixel that doesn't serve that job was cut.</p>
+    </div>
+
+    <div class="screens-grid">
+      <div class="screen-card">
+        <div class="screen-vis home"></div>
+        <div class="screen-body">
+          <h4>Home</h4>
+          <p>Groundy is center. One calm number. One safety door. Signals stay quiet. Never a feed.</p>
+          <div class="screen-tags"><span>Orb center</span><span>CalmScore</span><span>SOS always 1 tap</span></div>
+        </div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-vis diary"></div>
+        <div class="screen-body">
+          <h4>Diary</h4>
+          <p>Type or talk. AI summarizes locally. Tags emerge on their own. Every entry is encrypted and yours alone.</p>
+          <div class="screen-tags"><span>Text + voice</span><span>Local AI summary</span><span>Auto-tags</span></div>
+        </div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-vis checkin"></div>
+        <div class="screen-body">
+          <h4>Check-in</h4>
+          <p>Four questions, thirty seconds. Mood, anxiety, energy, sleep. Short enough to do while brushing teeth.</p>
+          <div class="screen-tags"><span>30 seconds</span><span>+50 Sparks</span><span>No forms</span></div>
+        </div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-vis coach"></div>
+        <div class="screen-body">
+          <h4>Coach</h4>
+          <p>Groundy with words. Remembers what you told it. Asks good questions. Never pretends to be human.</p>
+          <div class="screen-tags"><span>On-device LLM</span><span>Memory-aware</span><span>Under 2s response</span></div>
+        </div>
+      </div>
+      <div class="screen-card">
+        <div class="screen-vis journey"></div>
+        <div class="screen-body">
+          <h4>Journey</h4>
+          <p>Sparks, streaks, quests, wardrobe. Gamification that makes healthy consistency feel like play — not guilt.</p>
+          <div class="screen-tags"><span>Sparks economy</span><span>Wardrobe</span><span>Weekly streaks</span></div>
+        </div>
+      </div>
+      <div class="screen-card sos">
+        <div class="screen-vis sos-vis"></div>
+        <div class="screen-body">
+          <h4>SOS</h4>
+          <p>A different world. Dark, quiet, slow. Four evidence-based tools. No "premium upsell" within sight.</p>
+          <div class="screen-tags"><span>Breathing 4·7·8</span><span>Focus Dots</span><span>Cold protocol</span><span>Trusted contact</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="try-cta">
+      <div>
+        <h3 class="serif-h small">Tap through all 22 screens.</h3>
+        <p>Every state is real. Check-in rewards, voice recording, SOS flows, scenario replay.</p>
+      </div>
+      <a class="btn-dark" href="prototype.html">Open interactive prototype →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMY -->
+<section id="economy" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">06 · Gamification economy</span>
+      <h2 class="serif-h">Supportive, not manipulative.</h2>
+      <p class="sub">We studied what makes habit games feel cozy (Animal Crossing, Finch) vs. abusive (Duolingo streak freeze panic, gacha pulls). This is our line.</p>
+    </div>
+
+    <div class="econ-grid">
+      <div class="econ-left">
+        <h3 class="small">Earning Sparks ⚡</h3>
+        <div class="ledger">
+          <div class="ledger-row"><span class="ln">Morning check-in</span><span class="lv">+50</span></div>
+          <div class="ledger-row"><span class="ln">Journal entry</span><span class="lv">+40</span></div>
+          <div class="ledger-row"><span class="ln">Voice note</span><span class="lv">+40</span></div>
+          <div class="ledger-row"><span class="ln">Breathing · 5 min</span><span class="lv">+25</span></div>
+          <div class="ledger-row"><span class="ln">Complete SOS flow</span><span class="lv">+30</span></div>
+          <div class="ledger-row"><span class="ln">7-day streak bonus</span><span class="lv">+150</span></div>
+          <div class="ledger-row"><span class="ln">Weekly quest clear</span><span class="lv">+100</span></div>
+          <div class="ledger-row muted"><span class="ln">Missed a day</span><span class="lv">—</span></div>
+        </div>
+        <p class="econ-note">No penalty for missing a day. No streak freezes for sale. Your streak resumes, not resets.</p>
+      </div>
+      <div class="econ-right">
+        <h3 class="small">Spending Sparks ⚡</h3>
+        <div class="shop">
+          <div class="shop-item">
+            <div class="orb" style="width:54px;height:54px"></div>
+            <div class="si-body"><span>Moods</span><em>150 ⚡</em></div>
+          </div>
+          <div class="shop-item">
+            <div class="orb mood-happy" style="width:54px;height:54px"></div>
+            <div class="si-body"><span>Themes</span><em>400 ⚡</em></div>
+          </div>
+          <div class="shop-item">
+            <div class="orb mood-sleepy" style="width:54px;height:54px"></div>
+            <div class="si-body"><span>Seasonal</span><em>600 ⚡</em></div>
+          </div>
+          <div class="shop-item">
+            <div class="shop-icon">◉</div>
+            <div class="si-body"><span>Backgrounds</span><em>200 ⚡</em></div>
+          </div>
+          <div class="shop-item">
+            <div class="shop-icon">✧</div>
+            <div class="si-body"><span>Accessories</span><em>300 ⚡</em></div>
+          </div>
+          <div class="shop-item">
+            <div class="shop-icon">♡</div>
+            <div class="si-body"><span>Expressions</span><em>100 ⚡</em></div>
+          </div>
+        </div>
+        <p class="econ-note">Sparks never buy insights, care quality, or unlocked safety tools. Those are always free.</p>
+      </div>
+    </div>
+
+    <div class="principle-strip">
+      <div class="pr"><span class="pm">✓</span><div><b>Earn more, lose nothing.</b>Sparks only go up.</div></div>
+      <div class="pr"><span class="pm">✓</span><div><b>Never pay to heal faster.</b>No premium wellbeing.</div></div>
+      <div class="pr"><span class="pm">✓</span><div><b>No FOMO timers.</b>Seasonal items rotate, not vanish.</div></div>
+      <div class="pr"><span class="pm">✓</span><div><b>Opt out entirely.</b>Disable gamification in one tap.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety" class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">07 · Safety framework</span>
+      <h2 class="serif-h">Safety isn't a feature. It's the frame.</h2>
+    </div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <div class="sc-num">01</div>
+        <h4>Local-first by default</h4>
+        <p>Every byte — journal, voice, scores, memory — stays encrypted on the device. No cloud account required. No "anonymized analytics". Turn on backup, and it's your iCloud or Google, not ours.</p>
+      </div>
+      <div class="safety-card">
+        <div class="sc-num">02</div>
+        <h4>Never diagnostic</h4>
+        <p>CalmScore is a <em>vibe check</em>, not a GAD-7. We never say "you have anxiety" or "this is depression." We show signals. The user and their clinician make meaning.</p>
+      </div>
+      <div class="safety-card">
+        <div class="sc-num">03</div>
+        <h4>Hard escalation rules</h4>
+        <p>Specific phrases (self-harm, suicidal ideation) trigger a surfaced resource card — deterministically, not AI-judged. Local hotlines by region. Cannot be disabled.</p>
+      </div>
+      <div class="safety-card">
+        <div class="sc-num">04</div>
+        <h4>Trusted contact, not surveillance</h4>
+        <p>A user picks one person. One tap pre-fills a message. They control the wording. Parents/guardians never see content — only "Jamie used SOS today" if opt-in.</p>
+      </div>
+      <div class="safety-card">
+        <div class="sc-num">05</div>
+        <h4>Consent-first sensing</h4>
+        <p>Wearable connection is explicit, per-metric. "Heart rate yes, location no." Revoke any stream at any time. Data already collected is purged.</p>
+      </div>
+      <div class="safety-card">
+        <div class="sc-num">06</div>
+        <h4>Exit ramps everywhere</h4>
+        <p>Export, delete, pause. One tap from Settings. No dark patterns, no "are you sure?" hell. Grounded earns you back if it deserves to.</p>
+      </div>
+    </div>
+
+    <div class="crisis-card">
+      <div class="cc-head">
+        <span class="cc-pill">Crisis card · always visible from SOS</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-col">
+          <span class="label">US</span>
+          <p><b>988</b> — Suicide &amp; Crisis Lifeline<br/>Text <b>HOME</b> to <b>741741</b></p>
+        </div>
+        <div class="cc-col">
+          <span class="label">UK</span>
+          <p><b>116 123</b> — Samaritans<br/>Text <b>SHOUT</b> to <b>85258</b></p>
+        </div>
+        <div class="cc-col">
+          <span class="label">India</span>
+          <p><b>iCall 9152987821</b><br/>Vandrevala <b>1860-2662-345</b></p>
+        </div>
+        <div class="cc-col">
+          <span class="label">Global</span>
+          <p><b>findahelpline.com</b><br/>Region-aware, localized</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">08 · Roadmap</span>
+      <h2 class="serif-h">Ship small. Listen hard.</h2>
+    </div>
+
+    <div class="roadmap">
+      <div class="rm-track"></div>
+      <div class="rm-item">
+        <div class="rm-dot now"></div>
+        <div class="rm-body">
+          <span class="rm-tag now">Now · MVP</span>
+          <h4>Q2 2026 · Foundation</h4>
+          <ul>
+            <li>5 core screens + SOS flows (phone only)</li>
+            <li>CalmScore v1 · rule-based</li>
+            <li>Journaling + local summaries (on-device 1B model)</li>
+            <li>Sparks economy, wardrobe, streaks</li>
+            <li>Closed beta · 200 users · 4 universities</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot next"></div>
+        <div class="rm-body">
+          <span class="rm-tag next">Next · Q3 2026</span>
+          <h4>Wearable &amp; insight layer</h4>
+          <ul>
+            <li>Apple Watch + Pixel Watch integration</li>
+            <li>Real-time spike detection &amp; SOS prompts</li>
+            <li>Weekly insight cards ("Tuesday pattern detected")</li>
+            <li>Trusted contact + parental mode</li>
+            <li>Public App Store soft launch</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot later"></div>
+        <div class="rm-body">
+          <span class="rm-tag later">Later · Q4 2026</span>
+          <h4>Groundy grows up</h4>
+          <ul>
+            <li>Native iOS + Android shell</li>
+            <li>Illustrated Groundy (partnering with studio)</li>
+            <li>Guardian-safe mode · COPPA compliance</li>
+            <li>Therapist companion mode (opt-in share)</li>
+            <li>School partnership pilots</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot far"></div>
+        <div class="rm-body">
+          <span class="rm-tag far">Future · 2027+</span>
+          <h4>Open research</h4>
+          <ul>
+            <li>Peer-reviewed outcome study</li>
+            <li>Localized crisis partnerships by country</li>
+            <li>Open-source CalmScore engine</li>
+            <li>Community mini-games from users</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">09 · Risks &amp; tradeoffs</span>
+      <h2 class="serif-h">What could go wrong.</h2>
+    </div>
+    <div class="risks">
+      <div class="risk">
+        <span class="risk-num">R1</span>
+        <h4>Gamification backfires</h4>
+        <p class="risk-b">A user in crisis feels guilty about breaking a streak.</p>
+        <p class="risk-m"><b>Mitigation:</b> no penalties, no streak freeze economy, "care day" auto-credit when CalmScore is low, one-tap pause.</p>
+      </div>
+      <div class="risk">
+        <span class="risk-num">R2</span>
+        <h4>False confidence in score</h4>
+        <p class="risk-b">User reads "CalmScore 82" as "I'm fine" and skips therapy.</p>
+        <p class="risk-m"><b>Mitigation:</b> always shown with confidence badge, language avoids clinical terms, onboarding makes the NOT-a-diagnosis framing clear.</p>
+      </div>
+      <div class="risk">
+        <span class="risk-num">R3</span>
+        <h4>Local AI hallucinates in a panic</h4>
+        <p class="risk-b">Coach says something unhelpful at the worst moment.</p>
+        <p class="risk-m"><b>Mitigation:</b> SOS flow is deterministic (scripted), not LLM-generated. Coach is unavailable during active SOS.</p>
+      </div>
+      <div class="risk">
+        <span class="risk-num">R4</span>
+        <h4>Battery / performance on older phones</h4>
+        <p class="risk-b">Target users often have mid-range Android.</p>
+        <p class="risk-m"><b>Mitigation:</b> Tier 1 runs purely on rules (no model). On-device LLM is optional, with "lite mode" that uses templates instead.</p>
+      </div>
+      <div class="risk">
+        <span class="risk-num">R5</span>
+        <h4>Teen privacy vs. parental care</h4>
+        <p class="risk-b">Parents want visibility; teens need privacy to use it honestly.</p>
+        <p class="risk-m"><b>Mitigation:</b> parent gets existence signal only (app used, SOS used). Never content. Teen controls what to share, if anything.</p>
+      </div>
+      <div class="risk">
+        <span class="risk-num">R6</span>
+        <h4>Dependency on Groundy</h4>
+        <p class="risk-b">User forms parasocial bond that delays real support.</p>
+        <p class="risk-m"><b>Mitigation:</b> Groundy gently encourages real people. Coach suggests therapy at meaningful thresholds. Real-life resources always one tap away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<footer class="foot">
+  <div class="container foot-inner">
+    <div class="foot-left">
+      <div class="logo-row">
+        <div class="logo-mark big"></div>
+        <span>Grounded</span>
+      </div>
+      <p>A calm companion for anxious young adults. Built local-first, with love, in 2026.</p>
+    </div>
+    <div class="foot-cta">
+      <a class="btn-dark" href="prototype.html">Open the prototype →</a>
+      <p class="fm">22 screens · 6 flows · fully interactive</p>
+    </div>
+  </div>
+  <div class="foot-fine container">
+    <span>Grounded is a design study. Not a medical device. Not a substitute for care.</span>
+    <span>If you are in crisis: <b>988</b> (US) · <b>116 123</b> (UK) · <b>findahelpline.com</b> (global)</span>
+  </div>
+</footer>
+
+</body>
+</html>

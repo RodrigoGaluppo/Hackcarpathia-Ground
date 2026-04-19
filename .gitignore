@@ -1,0 +1,24 @@
+# Node / Vite
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/*.local
+
+# Local backend data (keep private / local)
+Ground/grounded-pwa/server/data/
+**/server/data/
+**/*.jsonl
+**/vector_index.json
+
+# Logs
+**/logs/
+**/*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+

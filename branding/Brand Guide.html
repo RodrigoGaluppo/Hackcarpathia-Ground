@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grounded — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+:root {
+  --sky-50:#F0F9FF; --sky-100:#E0F2FE; --sky-200:#BAE6FD; --sky-300:#7DD3FC;
+  --sky-400:#38BDF8; --sky-500:#0EA5E9; --sky-600:#0284C7; --sky-700:#0369A1;
+
+  --indigo-50:#EEF2FF; --indigo-100:#E0E7FF; --indigo-400:#818CF8;
+  --indigo-500:#6366F1; --indigo-600:#4F46E5; --indigo-700:#4338CA;
+
+  --ink-50:#F8FAFC; --ink-100:#F1F5F9; --ink-200:#E2E8F0; --ink-300:#CBD5E1;
+  --ink-400:#94A3B8; --ink-500:#64748B; --ink-600:#475569; --ink-700:#334155;
+  --ink-800:#1E293B; --ink-900:#0F172A;
+
+  --mint-100:#D1FAE5; --mint-400:#34D399; --mint-500:#10B981;
+  --peach-100:#FFE4D4; --peach-400:#FDA4AF;
+  --amber-100:#FEF3C7; --amber-400:#FBBF24; --amber-500:#F59E0B;
+  --lavender-100:#EDE9FE; --lavender-400:#A78BFA;
+
+  --cream:#FFFBF4;
+  --line:#EFE8DC;
+  --rose:#F43F5E;
+
+  --serif:'Fraunces','Georgia',serif;
+  --sans:'Nunito',-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink-800); }
+
+/* SLIDE BASE */
+section.slide {
+  padding: 72px 96px;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink-800);
+}
+section.slide.dark {
+  background: #0B1220;
+  color: #fff;
+}
+section.slide.dark .eyebrow, section.slide.dark .page-num { color: var(--sky-300); }
+section.slide.dark h1, section.slide.dark h2, section.slide.dark .num { color: #fff; }
+section.slide.dark .sub, section.slide.dark .caption, section.slide.dark .lead { color: rgba(255,255,255,0.7); }
+section.slide.dark .card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
+
+/* Top bar: eyebrow + page num */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sky-600);
+  font-weight: 500;
+}
+.page-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-400);
+}
+.page-num b { color: var(--ink-700); }
+
+/* Type */
+h1.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 128px;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink-900);
+  text-wrap: pretty;
+}
+h2.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  color: var(--ink-900);
+}
+.lead {
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  max-width: 800px;
+  text-wrap: pretty;
+  font-weight: 400;
+}
+.caption {
+  font-size: 14px;
+  color: var(--ink-500);
+  line-height: 1.5;
+}
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  font-weight: 500;
+}
+
+.footer-slug {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 48px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-400);
+}
+.footer-slug .wm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-slug .wm-mark {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, transparent 40%),
+              linear-gradient(135deg, var(--sky-400), var(--indigo-500));
+}
+
+section.slide.dark .footer-slug { color: rgba(255,255,255,0.4); }
+
+/* Card */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+}
+
+/* SVG sizing helper */
+svg.icon { display: block; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ============ SLIDE 1: COVER ============ -->
+<section class="slide" data-label="Cover" style="justify-content:center; background:linear-gradient(180deg, #FFFBF4 0%, #F0F9FF 100%); position:relative; overflow:hidden;">
+
+  <!-- big ambient rings -->
+  <svg width="1400" height="1400" viewBox="0 0 1400 1400" style="position:absolute; right:-400px; top:-300px; opacity:0.5;">
+    <circle cx="700" cy="700" r="690" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+    <circle cx="700" cy="700" r="540" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+    <circle cx="700" cy="700" r="390" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+    <circle cx="700" cy="700" r="240" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+  </svg>
+
+  <div style="position:relative; z-index:1; display:flex; align-items:center; gap:80px;">
+    <!-- Primary logo mark -->
+    <div style="width:380px; height:380px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); display:flex; align-items:center; justify-content:center; box-shadow: 0 40px 100px rgba(99,102,241,0.35), inset 0 -16px 32px rgba(67,56,202,0.4), inset 0 16px 32px rgba(255,255,255,0.3); flex-shrink:0;">
+      <!-- Groundy simplified logomark -->
+      <svg width="260" height="260" viewBox="0 0 260 260">
+        <defs>
+          <radialGradient id="gbody" cx="35%" cy="30%">
+            <stop offset="0%" stop-color="#A7F3D0"/>
+            <stop offset="100%" stop-color="#34D399"/>
+          </radialGradient>
+        </defs>
+        <!-- ears -->
+        <ellipse cx="80" cy="70" rx="18" ry="22" fill="#34D399"/>
+        <ellipse cx="180" cy="70" rx="18" ry="22" fill="#34D399"/>
+        <!-- body -->
+        <circle cx="130" cy="140" r="85" fill="url(#gbody)"/>
+        <!-- cheeks -->
+        <ellipse cx="90" cy="155" rx="14" ry="10" fill="#FDA4AF" opacity="0.7"/>
+        <ellipse cx="170" cy="155" rx="14" ry="10" fill="#FDA4AF" opacity="0.7"/>
+        <!-- eyes (closed content) -->
+        <path d="M 100 135 Q 108 128 116 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 144 135 Q 152 128 160 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- mouth -->
+        <path d="M 118 165 Q 130 173 142 165" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- sparkle -->
+        <circle cx="100" cy="115" r="3" fill="#fff"/>
+        <circle cx="215" cy="130" r="2.5" fill="#fff" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="label" style="margin-bottom:28px;">BRAND GUIDELINES · V1.0 · 2026</div>
+      <h1 class="title" style="font-size:180px;">Grounded.</h1>
+      <p class="lead" style="font-size:26px; margin-top:32px; max-width:620px;">A calm little friend for the moments when your mind won't slow down. This is how we look, sound, and feel.</p>
+    </div>
+  </div>
+
+  <div class="footer-slug" style="position:absolute; bottom:56px; left:96px; right:96px;">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>01 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2: CONTENTS ============ -->
+<section class="slide" data-label="Contents">
+  <div class="topbar">
+    <div class="eyebrow">00 · CONTENTS</div>
+    <div class="page-num"><b>02</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:72px; margin-bottom:56px;">What's inside.</h2>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px 80px; max-width:1600px;">
+    <div style="display:contents;">
+      <!-- each row -->
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">03</span><span style="font-family:var(--serif); font-size:28px;">Brand essence</span></div>
+        <span class="caption">Who we are to the user</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">04</span><span style="font-family:var(--serif); font-size:28px;">Logo system</span></div>
+        <span class="caption">Mark, wordmark, lockups</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">05</span><span style="font-family:var(--serif); font-size:28px;">Logo usage</span></div>
+        <span class="caption">Clear space, sizes, don'ts</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">06</span><span style="font-family:var(--serif); font-size:28px;">Core palette</span></div>
+        <span class="caption">Sky, indigo, ink, cream</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">07</span><span style="font-family:var(--serif); font-size:28px;">Extended palette</span></div>
+        <span class="caption">Mood accents & semantic use</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">08</span><span style="font-family:var(--serif); font-size:28px;">Typography</span></div>
+        <span class="caption">Fraunces · Nunito · JetBrains Mono</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">09</span><span style="font-family:var(--serif); font-size:28px;">Type scale</span></div>
+        <span class="caption">Sizes, weights, pairings</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">10</span><span style="font-family:var(--serif); font-size:28px;">Voice & tone</span></div>
+        <span class="caption">How we talk, what we avoid</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">11</span><span style="font-family:var(--serif); font-size:28px;">Groundy character</span></div>
+        <span class="caption">Moods, expressions, rules</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">12</span><span style="font-family:var(--serif); font-size:28px;">Icon & UI motifs</span></div>
+        <span class="caption">Line weight, radii, shadows</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">13</span><span style="font-family:var(--serif); font-size:28px;">App icon & wallpapers</span></div>
+        <span class="caption">Home screen, launch, social</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; gap:28px;"><span class="label" style="color:var(--ink-500); min-width:48px;">14</span><span style="font-family:var(--serif); font-size:28px;">Do & don't</span></div>
+        <span class="caption">Guardrails at a glance</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>02 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3: BRAND ESSENCE ============ -->
+<section class="slide" data-label="Essence">
+  <div class="topbar">
+    <div class="eyebrow">01 · ESSENCE</div>
+    <div class="page-num"><b>03</b> / 14</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap: 96px; flex: 1; align-items:center;">
+    <div>
+      <div class="label" style="margin-bottom:24px;">WHAT WE ARE</div>
+      <h2 class="title" style="font-size:88px;">A soft landing<br>for anxious minds.</h2>
+      <p class="lead" style="margin-top:32px; font-size:24px;">Grounded is a gentle, science-rooted companion that helps people notice, name, and navigate anxiety — without shame, jargon, or clinical coldness. We are the friend in your pocket who says <em>"I'm here"</em> before saying anything else.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="card">
+        <div class="label" style="color:var(--sky-600); margin-bottom:14px;">MISSION</div>
+        <p style="font-family:var(--serif); font-size:26px; line-height:1.3; margin:0; color:var(--ink-800);">Make calm a habit, not a crisis response.</p>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg, var(--sky-50), var(--indigo-50));">
+        <div class="label" style="color:var(--indigo-600); margin-bottom:14px;">PROMISE</div>
+        <p style="font-family:var(--serif); font-size:26px; line-height:1.3; margin:0; color:var(--ink-800);">We meet you where you are — every time, no streak pressure.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="color:var(--mint-500); margin-bottom:14px;">PERSONALITY</div>
+        <p style="font-size:18px; line-height:1.5; margin:0;">Warm · Quiet · Curious · Unhurried · Evidence-respecting · Never preachy</p>
+      </div>
+      <div class="card" style="background:var(--cream); border-color:#F5E6D0;">
+        <div class="label" style="color:var(--amber-500); margin-bottom:14px;">NOT THIS</div>
+        <p style="font-size:18px; line-height:1.5; margin:0; color:var(--ink-700);">Not clinical. Not gamified-anxious. Not toxic-positive. Not another streak-shame app.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>03 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4: LOGO SYSTEM ============ -->
+<section class="slide" data-label="Logo System">
+  <div class="topbar">
+    <div class="eyebrow">02 · LOGO SYSTEM</div>
+    <div class="page-num"><b>04</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:12px;">Three marks, one voice.</h2>
+  <p class="lead" style="margin-bottom:48px;">The logo lives in three forms. Use the one that fits the space — never modify proportions.</p>
+
+  <div style="display:grid; grid-template-columns: 1.1fr 1fr 1fr; gap:24px; flex:1;">
+
+    <!-- Primary lockup -->
+    <div class="card" style="display:flex; flex-direction:column; padding:36px;">
+      <div class="label" style="margin-bottom:20px;">A · PRIMARY LOCKUP</div>
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; background:var(--cream); border-radius:14px; padding:40px;">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <!-- mark -->
+          <div style="width:92px; height:92px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); display:flex; align-items:center; justify-content:center; box-shadow: inset 0 -4px 8px rgba(67,56,202,0.3);">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="34" r="20" fill="#34D399"/>
+              <ellipse cx="20" cy="20" rx="5" ry="6" fill="#34D399"/>
+              <ellipse cx="44" cy="20" rx="5" ry="6" fill="#34D399"/>
+              <path d="M 25 34 Q 27 31 29 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M 35 34 Q 37 31 39 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M 29 41 Q 32 43 35 41" stroke="#1E293B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="22" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+              <ellipse cx="42" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+            </svg>
+          </div>
+          <span style="font-family:var(--serif); font-size:68px; font-weight:400; letter-spacing:-0.03em; color:var(--ink-900);">Grounded.</span>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:16px;">Main app store, web, splash, cover pages. Minimum width 180px.</p>
+    </div>
+
+    <!-- Wordmark only -->
+    <div class="card" style="display:flex; flex-direction:column; padding:36px;">
+      <div class="label" style="margin-bottom:20px;">B · WORDMARK</div>
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; background:var(--cream); border-radius:14px; padding:40px;">
+        <span style="font-family:var(--serif); font-size:78px; font-weight:400; letter-spacing:-0.03em; color:var(--ink-900);">Grounded.</span>
+      </div>
+      <p class="caption" style="margin-top:16px;">Tight horizontal space, editorial headers, footer. The period is non-negotiable.</p>
+    </div>
+
+    <!-- Mark only -->
+    <div class="card" style="display:flex; flex-direction:column; padding:36px;">
+      <div class="label" style="margin-bottom:20px;">C · MARK</div>
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; background:var(--cream); border-radius:14px; padding:40px;">
+        <div style="width:160px; height:160px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); display:flex; align-items:center; justify-content:center; box-shadow: 0 20px 40px rgba(99,102,241,0.25), inset 0 -8px 16px rgba(67,56,202,0.35), inset 0 8px 16px rgba(255,255,255,0.25);">
+            <svg width="110" height="110" viewBox="0 0 64 64">
+              <circle cx="32" cy="34" r="20" fill="#34D399"/>
+              <ellipse cx="20" cy="20" rx="5" ry="6" fill="#34D399"/>
+              <ellipse cx="44" cy="20" rx="5" ry="6" fill="#34D399"/>
+              <path d="M 25 34 Q 27 31 29 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M 35 34 Q 37 31 39 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M 29 41 Q 32 43 35 41" stroke="#1E293B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="22" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+              <ellipse cx="42" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+            </svg>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:16px;">App icon, favicon, social avatar, standalone badge. Groundy sits inside a gradient orb.</p>
+    </div>
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>04 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: LOGO USAGE ============ -->
+<section class="slide" data-label="Logo Usage">
+  <div class="topbar">
+    <div class="eyebrow">03 · LOGO USAGE</div>
+    <div class="page-num"><b>05</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:48px;">Room to breathe.</h2>
+
+  <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:32px; flex:1;">
+
+    <!-- Clear space diagram -->
+    <div class="card" style="padding:36px;">
+      <div class="label" style="margin-bottom:24px;">CLEAR SPACE — 1× the mark's radius on all sides</div>
+
+      <div style="position:relative; background:var(--cream); border-radius:14px; padding:80px 120px; display:flex; align-items:center; justify-content:center; min-height:360px;">
+        <!-- dashed bounding box -->
+        <div style="position:absolute; inset:48px; border:1.5px dashed var(--sky-400); border-radius:20px;"></div>
+        <!-- X indicators -->
+        <div style="position:absolute; left:16px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:11px; color:var(--sky-600); letter-spacing:0.14em;">← 1X →</div>
+        <div style="position:absolute; right:16px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:11px; color:var(--sky-600); letter-spacing:0.14em;">← 1X →</div>
+        <div style="position:absolute; top:16px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:11px; color:var(--sky-600); letter-spacing:0.14em;">↑ 1X ↓</div>
+        <div style="position:absolute; bottom:16px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:11px; color:var(--sky-600); letter-spacing:0.14em;">↑ 1X ↓</div>
+
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); flex-shrink:0;"></div>
+          <span style="font-family:var(--serif); font-size:54px; letter-spacing:-0.03em;">Grounded.</span>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:18px;">Never crowd the mark. The clear space equals the radius of the gradient orb — keep other elements, copy, and edges outside that halo.</p>
+    </div>
+
+    <!-- Minimum sizes -->
+    <div class="card" style="padding:36px;">
+      <div class="label" style="margin-bottom:24px;">MINIMUM SIZES</div>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; align-items:center; gap:24px; padding-bottom:20px; border-bottom:1px solid var(--line);">
+          <div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">MARK · 32PX</div>
+            <div style="font-size:15px; color:var(--ink-700); margin-top:4px;">Favicon, notification, smallest usable size</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:24px; padding-bottom:20px; border-bottom:1px solid var(--line);">
+          <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">MARK · 64PX</div>
+            <div style="font-size:15px; color:var(--ink-700); margin-top:4px;">App icon, social avatar, tile</div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:20px;">
+          <span style="font-family:var(--serif); font-size:24px; letter-spacing:-0.03em;">Grounded.</span>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">WORDMARK · 24PX</div>
+            <div style="font-size:15px; color:var(--ink-700); margin-top:4px;">Minimum cap height for readability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>05 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6: CORE PALETTE ============ -->
+<section class="slide" data-label="Core Palette">
+  <div class="topbar">
+    <div class="eyebrow">04 · CORE PALETTE</div>
+    <div class="page-num"><b>06</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:12px;">Sky meets ink.</h2>
+  <p class="lead" style="margin-bottom:48px;">Four families do 90% of the work. Sky for trust, Indigo for depth, Ink for text, Cream for calm.</p>
+
+  <!-- Hero bars -->
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:16px; margin-bottom:32px;">
+
+    <div>
+      <div style="height:180px; background:var(--sky-500); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; color:#fff;">
+        <div class="label" style="color:rgba(255,255,255,0.8);">PRIMARY · SKY</div>
+        <div>
+          <div style="font-family:var(--serif); font-size:36px; letter-spacing:-0.02em;">Sky 500</div>
+          <div style="font-family:var(--mono); font-size:13px; opacity:0.85; margin-top:4px;">#0EA5E9</div>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:10px;">Primary CTA, active states, Calm Score, links.</p>
+    </div>
+
+    <div>
+      <div style="height:180px; background:var(--indigo-500); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; color:#fff;">
+        <div class="label" style="color:rgba(255,255,255,0.85);">ACCENT · INDIGO</div>
+        <div>
+          <div style="font-family:var(--serif); font-size:36px; letter-spacing:-0.02em;">Indigo 500</div>
+          <div style="font-family:var(--mono); font-size:13px; opacity:0.85; margin-top:4px;">#6366F1</div>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:10px;">Deeper pairings with sky, AI summaries, level badges.</p>
+    </div>
+
+    <div>
+      <div style="height:180px; background:var(--ink-900); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; color:#fff;">
+        <div class="label" style="color:rgba(255,255,255,0.7);">TEXT · INK</div>
+        <div>
+          <div style="font-family:var(--serif); font-size:36px; letter-spacing:-0.02em;">Ink 900</div>
+          <div style="font-family:var(--mono); font-size:13px; opacity:0.8; margin-top:4px;">#0F172A</div>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:10px;">Body text, headlines, SOS dark-mode backgrounds.</p>
+    </div>
+
+    <div>
+      <div style="height:180px; background:var(--cream); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; color:var(--ink-800); border:1px solid var(--line);">
+        <div class="label">SURFACE · CREAM</div>
+        <div>
+          <div style="font-family:var(--serif); font-size:36px; letter-spacing:-0.02em;">Cream</div>
+          <div style="font-family:var(--mono); font-size:13px; color:var(--ink-500); margin-top:4px;">#FFFBF4</div>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:10px;">App background. Softer than white, friendlier than gray.</p>
+    </div>
+
+  </div>
+
+  <!-- Scales -->
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:24px; flex:1;">
+    <div>
+      <div class="label" style="margin-bottom:12px;">SKY SCALE</div>
+      <div style="display:flex; border-radius:10px; overflow:hidden; height:56px; border:1px solid var(--line);">
+        <div style="flex:1; background:#F0F9FF;" title="50"></div>
+        <div style="flex:1; background:#E0F2FE;" title="100"></div>
+        <div style="flex:1; background:#BAE6FD;" title="200"></div>
+        <div style="flex:1; background:#7DD3FC;" title="300"></div>
+        <div style="flex:1; background:#38BDF8;" title="400"></div>
+        <div style="flex:1; background:#0EA5E9;" title="500"></div>
+        <div style="flex:1; background:#0284C7;" title="600"></div>
+        <div style="flex:1; background:#0369A1;" title="700"></div>
+      </div>
+      <div style="display:flex; font-family:var(--mono); font-size:10px; color:var(--ink-400); justify-content:space-between; margin-top:6px;"><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span></div>
+    </div>
+    <div>
+      <div class="label" style="margin-bottom:12px;">INDIGO SCALE</div>
+      <div style="display:flex; border-radius:10px; overflow:hidden; height:56px; border:1px solid var(--line);">
+        <div style="flex:1; background:#EEF2FF;"></div>
+        <div style="flex:1; background:#E0E7FF;"></div>
+        <div style="flex:1; background:#C7D2FE;"></div>
+        <div style="flex:1; background:#A5B4FC;"></div>
+        <div style="flex:1; background:#818CF8;"></div>
+        <div style="flex:1; background:#6366F1;"></div>
+        <div style="flex:1; background:#4F46E5;"></div>
+        <div style="flex:1; background:#4338CA;"></div>
+      </div>
+      <div style="display:flex; font-family:var(--mono); font-size:10px; color:var(--ink-400); justify-content:space-between; margin-top:6px;"><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span></div>
+    </div>
+    <div>
+      <div class="label" style="margin-bottom:12px;">INK SCALE</div>
+      <div style="display:flex; border-radius:10px; overflow:hidden; height:56px; border:1px solid var(--line);">
+        <div style="flex:1; background:#F8FAFC;"></div>
+        <div style="flex:1; background:#F1F5F9;"></div>
+        <div style="flex:1; background:#E2E8F0;"></div>
+        <div style="flex:1; background:#CBD5E1;"></div>
+        <div style="flex:1; background:#94A3B8;"></div>
+        <div style="flex:1; background:#64748B;"></div>
+        <div style="flex:1; background:#475569;"></div>
+        <div style="flex:1; background:#1E293B;"></div>
+      </div>
+      <div style="display:flex; font-family:var(--mono); font-size:10px; color:var(--ink-400); justify-content:space-between; margin-top:6px;"><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>800</span></div>
+    </div>
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>06 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7: EXTENDED PALETTE ============ -->
+<section class="slide" data-label="Accent Palette">
+  <div class="topbar">
+    <div class="eyebrow">05 · EXTENDED PALETTE</div>
+    <div class="page-num"><b>07</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:12px;">Accents with meaning.</h2>
+  <p class="lead" style="margin-bottom:48px;">Warm accents carry emotion. They never lead — they support. Each has a semantic job.</p>
+
+  <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:20px; flex:1;">
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="height:160px; background:linear-gradient(180deg, var(--mint-100), var(--mint-400)); display:flex; align-items:flex-end; padding:20px; color:#064E3B;">
+        <div>
+          <div style="font-family:var(--serif); font-size:32px;">Mint</div>
+          <div style="font-family:var(--mono); font-size:12px;">#34D399 / #10B981</div>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <div class="label" style="color:var(--mint-500); margin-bottom:8px;">CALM · CONSENT</div>
+        <p style="font-size:14px; line-height:1.5; margin:0; color:var(--ink-600);">Groundy's body, "I consent" affirmations, growth signals, baseline-calm states.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="height:160px; background:linear-gradient(180deg, var(--peach-100), var(--peach-400)); display:flex; align-items:flex-end; padding:20px; color:#9F1239;">
+        <div>
+          <div style="font-family:var(--serif); font-size:32px;">Peach</div>
+          <div style="font-family:var(--mono); font-size:12px;">#FFE4D4 / #FDA4AF</div>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <div class="label" style="color:#F43F5E; margin-bottom:8px;">FEELING · CHEEKS</div>
+        <p style="font-size:14px; line-height:1.5; margin:0; color:var(--ink-600);">Cheek blush on Groundy, tender moments, spike-detected backgrounds — warmth without alarm.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="height:160px; background:linear-gradient(180deg, var(--amber-100), var(--amber-400)); display:flex; align-items:flex-end; padding:20px; color:#78350F;">
+        <div>
+          <div style="font-family:var(--serif); font-size:32px;">Amber</div>
+          <div style="font-family:var(--mono); font-size:12px;">#FEF3C7 / #FBBF24</div>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <div class="label" style="color:var(--amber-500); margin-bottom:8px;">STREAK · REWARD</div>
+        <p style="font-size:14px; line-height:1.5; margin:0; color:var(--ink-600);">Gems, levels, streak counters, achievements. Never for medical data or warnings.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="height:160px; background:linear-gradient(180deg, var(--lavender-100), var(--lavender-400)); display:flex; align-items:flex-end; padding:20px; color:#4C1D95;">
+        <div>
+          <div style="font-family:var(--serif); font-size:32px;">Lavender</div>
+          <div style="font-family:var(--mono); font-size:12px;">#EDE9FE / #A78BFA</div>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <div class="label" style="color:#7C3AED; margin-bottom:8px;">REFLECTION · NIGHT</div>
+        <p style="font-size:14px; line-height:1.5; margin:0; color:var(--ink-600);">Diary, coach, evening moments, sleep surfaces. The "reflective" mode.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="height:160px; background:linear-gradient(180deg, #FEE2E2, #F43F5E); display:flex; align-items:flex-end; padding:20px; color:#fff;">
+        <div>
+          <div style="font-family:var(--serif); font-size:32px;">Rose</div>
+          <div style="font-family:var(--mono); font-size:12px; opacity:0.9;">#FEE2E2 / #F43F5E</div>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <div class="label" style="color:#F43F5E; margin-bottom:8px;">SPIKE · DEMO</div>
+        <p style="font-size:14px; line-height:1.5; margin:0; color:var(--ink-600);">Reserved. Only for SOS prompts and heart-rate spike signals. Never decorative.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>07 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8: TYPOGRAPHY ============ -->
+<section class="slide" data-label="Typography">
+  <div class="topbar">
+    <div class="eyebrow">06 · TYPOGRAPHY</div>
+    <div class="page-num"><b>08</b> / 14</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:64px; flex:1;">
+    <div>
+      <div class="label" style="margin-bottom:14px;">DISPLAY — FRAUNCES</div>
+      <div style="font-family:var(--serif); font-size:180px; line-height:0.95; letter-spacing:-0.035em; color:var(--ink-900); font-weight:400;">Grounded,<br><em style="font-weight:500;">together.</em></div>
+      <p class="caption" style="margin-top:24px; max-width:540px;">Fraunces is the voice of the brand. Soft ball terminals, warm italics, optical-size aware. Used for titles, headlines, key numbers (Calm Score), and the wordmark. Weight 400–500, letter-spacing ‑0.02 to ‑0.035em.</p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:28px;">
+      <div>
+        <div class="label" style="margin-bottom:14px;">INTERFACE — NUNITO</div>
+        <div style="font-family:var(--sans); font-weight:800; font-size:42px; color:var(--ink-800); letter-spacing:-0.01em;">Hi, Maya.</div>
+        <div style="font-family:var(--sans); font-weight:600; font-size:22px; color:var(--ink-700); margin-top:8px;">Calm baseline. Sleep was restful.</div>
+        <div style="font-family:var(--sans); font-weight:400; font-size:16px; color:var(--ink-500); margin-top:6px; line-height:1.5;">Nunito handles all UI: buttons, labels, body copy, nav. Rounded terminals, feels warm but neutral. Weight range 400–900.</div>
+      </div>
+
+      <div>
+        <div class="label" style="margin-bottom:14px;">TECHNICAL — JETBRAINS MONO</div>
+        <div style="font-family:var(--mono); font-weight:500; font-size:20px; color:var(--ink-700); letter-spacing:0.04em;">72/100  +4  LVL 5  1,290 GEMS</div>
+        <div style="font-family:var(--mono); font-size:13px; color:var(--ink-500); margin-top:8px; line-height:1.5; letter-spacing:0.08em;">SCENARIO · MAYA 9:17AM<br>STEP 2 OF 5 · SPIKE DETECTED</div>
+        <p class="caption" style="margin-top:12px;">Mono is for eyebrows, data, timestamps, technical states. Uppercase + wide tracking (0.14em).</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>08 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9: TYPE SCALE ============ -->
+<section class="slide" data-label="Type Scale">
+  <div class="topbar">
+    <div class="eyebrow">07 · TYPE SCALE</div>
+    <div class="page-num"><b>09</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:40px;">A clear hierarchy.</h2>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:56px; flex:1;">
+
+    <div>
+      <div class="label" style="margin-bottom:20px;">SERIF — HEADLINES & NUMBERS</div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; align-items:baseline; gap:24px; padding-bottom:18px; border-bottom:1px solid var(--line);">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">H1 · 64/68</span>
+          <span style="font-family:var(--serif); font-size:48px; font-weight:400; line-height:1; letter-spacing:-0.025em;">Meet Groundy.</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:24px; padding-bottom:18px; border-bottom:1px solid var(--line);">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">H2 · 44/48</span>
+          <span style="font-family:var(--serif); font-size:36px; font-weight:400; letter-spacing:-0.02em;">Before we begin.</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:24px; padding-bottom:18px; border-bottom:1px solid var(--line);">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">H3 · 28/32</span>
+          <span style="font-family:var(--serif); font-size:26px; font-weight:500; letter-spacing:-0.015em;">Private Diary</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:24px;">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">NUM · 72</span>
+          <span style="font-family:var(--serif); font-size:72px; font-weight:400; letter-spacing:-0.03em; line-height:1;">72<span style="color:var(--ink-400); font-size:32px;">/100</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="label" style="margin-bottom:20px;">SANS — INTERFACE</div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; align-items:baseline; gap:24px; padding-bottom:18px; border-bottom:1px solid var(--line);">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">TITLE · 26/30 · 800</span>
+          <span style="font-family:var(--sans); font-weight:800; font-size:26px; letter-spacing:-0.01em;">Hi, Maya.</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:24px; padding-bottom:18px; border-bottom:1px solid var(--line);">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">BUTTON · 16/20 · 700</span>
+          <span style="font-family:var(--sans); font-weight:700; font-size:16px; padding:14px 28px; background:var(--ink-900); color:#fff; border-radius:999px; display:inline-block;">I consent</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:24px; padding-bottom:18px; border-bottom:1px solid var(--line);">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">BODY · 15/22 · 400</span>
+          <span style="font-family:var(--sans); font-weight:400; font-size:15px; line-height:1.5; max-width:320px;">Grounded can notice patterns like sleep, anxiety, SOS use, and breathing wins.</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:24px;">
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-400); min-width:88px;">LABEL · 11 · 500 CAPS</span>
+          <span style="font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--ink-400); text-transform:uppercase;">COLLECTED LOCALLY · WITH CONSENT</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>09 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10: VOICE & TONE ============ -->
+<section class="slide" data-label="Voice">
+  <div class="topbar">
+    <div class="eyebrow">08 · VOICE & TONE</div>
+    <div class="page-num"><b>10</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:12px;">Soft words. Steady tone.</h2>
+  <p class="lead" style="margin-bottom:48px;">We write like a trusted friend who knows a little science — not a clinician, not a coach, not a chatbot.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:28px; flex:1;">
+
+    <!-- Voice pillars -->
+    <div class="card" style="padding:36px;">
+      <div class="label" style="margin-bottom:24px;">FOUR VOICE PILLARS</div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div style="padding:18px; background:var(--sky-50); border-radius:14px;">
+          <div style="font-family:var(--serif); font-size:24px; color:var(--sky-700); margin-bottom:4px;">Warm</div>
+          <p style="font-size:13px; color:var(--ink-600); margin:0; line-height:1.5;">Short sentences. First-person. Plain words.</p>
+        </div>
+        <div style="padding:18px; background:var(--mint-100); border-radius:14px;">
+          <div style="font-family:var(--serif); font-size:24px; color:#065F46; margin-bottom:4px;">Honest</div>
+          <p style="font-size:13px; color:var(--ink-600); margin:0; line-height:1.5;">No claims we can't back. "Might help" over "will fix."</p>
+        </div>
+        <div style="padding:18px; background:var(--lavender-100); border-radius:14px;">
+          <div style="font-family:var(--serif); font-size:24px; color:#5B21B6; margin-bottom:4px;">Curious</div>
+          <p style="font-size:13px; color:var(--ink-600); margin:0; line-height:1.5;">Ask. Notice. Never tell the user how they feel.</p>
+        </div>
+        <div style="padding:18px; background:var(--amber-100); border-radius:14px;">
+          <div style="font-family:var(--serif); font-size:24px; color:#92400E; margin-bottom:4px;">Unhurried</div>
+          <p style="font-size:13px; color:var(--ink-600); margin:0; line-height:1.5;">Pauses. Punctuation. No exclamation marks.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Do / Don't copy -->
+    <div class="card" style="padding:36px;">
+      <div class="label" style="margin-bottom:24px;">COPY EXAMPLES</div>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+
+        <div style="display:grid; grid-template-columns: 28px 1fr; gap:14px; align-items:flex-start;">
+          <span style="color:var(--mint-500); font-size:20px; font-weight:700;">✓</span>
+          <div>
+            <p style="font-family:var(--serif); font-size:22px; margin:0; color:var(--ink-800); font-style:italic;">"I'm here. Want to open SOS?"</p>
+            <p class="caption" style="margin-top:4px;">Invitation, not instruction.</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 28px 1fr; gap:14px; align-items:flex-start;">
+          <span style="color:var(--rose); font-size:20px; font-weight:700;">✗</span>
+          <div>
+            <p style="font-size:18px; margin:0; color:var(--ink-500); text-decoration:line-through;">"Anxiety detected! Open the SOS module immediately."</p>
+            <p class="caption" style="margin-top:4px;">Alarming. Clinical. Commanding.</p>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--line); margin:4px 0;"></div>
+
+        <div style="display:grid; grid-template-columns: 28px 1fr; gap:14px; align-items:flex-start;">
+          <span style="color:var(--mint-500); font-size:20px; font-weight:700;">✓</span>
+          <div>
+            <p style="font-family:var(--serif); font-size:22px; margin:0; color:var(--ink-800); font-style:italic;">"Sunday dip noticed."</p>
+            <p class="caption" style="margin-top:4px;">Observation as reassurance.</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 28px 1fr; gap:14px; align-items:flex-start;">
+          <span style="color:var(--rose); font-size:20px; font-weight:700;">✗</span>
+          <div>
+            <p style="font-size:18px; margin:0; color:var(--ink-500); text-decoration:line-through;">"You've been failing on Sundays. Do better!"</p>
+            <p class="caption" style="margin-top:4px;">Shame. Streak-policing.</p>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--line); margin:4px 0;"></div>
+
+        <div style="display:grid; grid-template-columns: 28px 1fr; gap:14px; align-items:flex-start;">
+          <span style="color:var(--mint-500); font-size:20px; font-weight:700;">✓</span>
+          <div>
+            <p style="font-family:var(--serif); font-size:22px; margin:0; color:var(--ink-800); font-style:italic;">"Walk to a sink. I'll wait right here."</p>
+            <p class="caption" style="margin-top:4px;">Grounding, with company.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>10 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11: GROUNDY ============ -->
+<section class="slide" data-label="Groundy">
+  <div class="topbar">
+    <div class="eyebrow">09 · CHARACTER</div>
+    <div class="page-num"><b>11</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:12px;">Meet Groundy.</h2>
+  <p class="lead" style="margin-bottom:40px;">A round, soft creature — half moss, half marshmallow. Groundy mirrors the user's state. Groundy never judges it.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap:48px; flex:1;">
+
+    <!-- Anatomy -->
+    <div class="card" style="padding:36px; display:flex; flex-direction:column;">
+      <div class="label" style="margin-bottom:20px;">ANATOMY</div>
+      <div style="flex:1; position:relative; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg, #F0F9FF, #E0F2FE); border-radius:18px;">
+
+        <svg width="320" height="320" viewBox="0 0 260 260">
+          <defs>
+            <radialGradient id="gbody2" cx="35%" cy="30%">
+              <stop offset="0%" stop-color="#A7F3D0"/>
+              <stop offset="100%" stop-color="#34D399"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="80" cy="70" rx="18" ry="22" fill="#34D399"/>
+          <ellipse cx="180" cy="70" rx="18" ry="22" fill="#34D399"/>
+          <circle cx="130" cy="140" r="85" fill="url(#gbody2)"/>
+          <ellipse cx="90" cy="155" rx="14" ry="10" fill="#FDA4AF" opacity="0.7"/>
+          <ellipse cx="170" cy="155" rx="14" ry="10" fill="#FDA4AF" opacity="0.7"/>
+          <path d="M 100 135 Q 108 128 116 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M 144 135 Q 152 128 160 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M 118 165 Q 130 173 142 165" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="100" cy="115" r="3" fill="#fff"/>
+          <circle cx="215" cy="130" r="2.5" fill="#fff" opacity="0.8"/>
+
+          <!-- call-out lines -->
+          <line x1="95" y1="65" x2="30" y2="40" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="10" y="34" font-family="JetBrains Mono" font-size="10" fill="#0284C7" letter-spacing="0.1em">SOFT EARS</text>
+
+          <line x1="90" y1="155" x2="25" y2="175" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="10" y="195" font-family="JetBrains Mono" font-size="10" fill="#0284C7" letter-spacing="0.1em">CHEEK BLUSH</text>
+
+          <line x1="215" y1="130" x2="250" y2="115" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="196" y="108" font-family="JetBrains Mono" font-size="10" fill="#0284C7" letter-spacing="0.1em">SPARKLES</text>
+
+          <line x1="130" y1="225" x2="130" y2="250" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="94" y="260" font-family="JetBrains Mono" font-size="10" fill="#0284C7" letter-spacing="0.1em">GRADIENT BODY</text>
+        </svg>
+
+      </div>
+      <p class="caption" style="margin-top:16px;">One circle body, two soft ear-leaves, two pink cheek pads, closed-eye arcs. Always symmetric, always facing forward.</p>
+    </div>
+
+    <!-- Mood states -->
+    <div style="display:flex; flex-direction:column;">
+      <div class="label" style="margin-bottom:20px;">MOOD STATES</div>
+
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; flex:1;">
+
+        <!-- Calm -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px; background:#fff; border:1px solid var(--line); border-radius:18px;">
+          <div style="width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #BAE6FD, #7DD3FC); display:flex; align-items:center; justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 260 260">
+              <ellipse cx="80" cy="70" rx="18" ry="22" fill="#34D399"/>
+              <ellipse cx="180" cy="70" rx="18" ry="22" fill="#34D399"/>
+              <circle cx="130" cy="140" r="85" fill="#34D399"/>
+              <ellipse cx="90" cy="155" rx="14" ry="10" fill="#FDA4AF" opacity="0.7"/>
+              <ellipse cx="170" cy="155" rx="14" ry="10" fill="#FDA4AF" opacity="0.7"/>
+              <circle cx="108" cy="135" r="4" fill="#1E293B"/>
+              <circle cx="152" cy="135" r="4" fill="#1E293B"/>
+              <path d="M 118 165 Q 130 170 142 165" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div style="font-family:var(--serif); font-size:20px; margin-top:4px;">Calm</div>
+          <div class="caption" style="text-align:center; font-size:12px;">Default. Eyes open.</div>
+        </div>
+
+        <!-- Cozy -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px; background:#fff; border:1px solid var(--line); border-radius:18px;">
+          <div style="width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #D1FAE5, #A7F3D0); display:flex; align-items:center; justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 260 260">
+              <ellipse cx="80" cy="70" rx="18" ry="22" fill="#34D399"/>
+              <ellipse cx="180" cy="70" rx="18" ry="22" fill="#34D399"/>
+              <circle cx="130" cy="140" r="85" fill="#34D399"/>
+              <ellipse cx="90" cy="155" rx="14" ry="10" fill="#FDA4AF"/>
+              <ellipse cx="170" cy="155" rx="14" ry="10" fill="#FDA4AF"/>
+              <path d="M 100 135 Q 108 128 116 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M 144 135 Q 152 128 160 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M 118 165 Q 130 173 142 165" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div style="font-family:var(--serif); font-size:20px;">Cozy</div>
+          <div class="caption" style="text-align:center; font-size:12px;">7-day streak. Smile.</div>
+        </div>
+
+        <!-- Proud -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px; background:#fff; border:1px solid var(--line); border-radius:18px;">
+          <div style="width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FEF3C7, #FDE68A); display:flex; align-items:center; justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 260 260">
+              <ellipse cx="80" cy="70" rx="18" ry="22" fill="#34D399"/>
+              <ellipse cx="180" cy="70" rx="18" ry="22" fill="#34D399"/>
+              <circle cx="130" cy="140" r="85" fill="#34D399"/>
+              <ellipse cx="90" cy="155" rx="14" ry="10" fill="#FDA4AF"/>
+              <ellipse cx="170" cy="155" rx="14" ry="10" fill="#FDA4AF"/>
+              <path d="M 100 135 Q 108 128 116 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M 144 135 Q 152 128 160 135" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M 115 160 Q 130 178 145 160" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <polygon points="130,40 135,52 147,52 137,60 141,72 130,64 119,72 123,60 113,52 125,52" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <div style="font-family:var(--serif); font-size:20px;">Proud</div>
+          <div class="caption" style="text-align:center; font-size:12px;">14+ streak. Crown.</div>
+        </div>
+
+        <!-- Alert (spike) -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px; background:#fff; border:1px solid var(--line); border-radius:18px;">
+          <div style="width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FEE2E2, #FECACA); display:flex; align-items:center; justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 260 260">
+              <ellipse cx="80" cy="70" rx="18" ry="22" fill="#FDA4AF"/>
+              <ellipse cx="180" cy="70" rx="18" ry="22" fill="#FDA4AF"/>
+              <circle cx="130" cy="140" r="85" fill="#FECACA"/>
+              <ellipse cx="90" cy="155" rx="14" ry="10" fill="#F43F5E" opacity="0.6"/>
+              <ellipse cx="170" cy="155" rx="14" ry="10" fill="#F43F5E" opacity="0.6"/>
+              <path d="M 96 130 L 104 124 M 104 130 L 96 124" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 156 130 L 164 124 M 164 130 L 156 124" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 118 168 Q 130 164 142 168" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div style="font-family:var(--serif); font-size:20px;">Alert</div>
+          <div class="caption" style="text-align:center; font-size:12px;">Spike detected. Pink.</div>
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-top:20px; padding:20px; background:var(--cream); border-color:#F5E6D0;">
+        <div class="label" style="color:var(--amber-500); margin-bottom:8px;">CHARACTER RULES</div>
+        <p style="font-size:14px; line-height:1.55; margin:0; color:var(--ink-700);">
+          Groundy never frowns hard · never speaks in first person without ellipses · never wears clothing over the face · never appears below 64px · always breathes softly (3s loop, 3% scale).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>11 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12: UI MOTIFS ============ -->
+<section class="slide" data-label="UI Motifs">
+  <div class="topbar">
+    <div class="eyebrow">10 · UI MOTIFS</div>
+    <div class="page-num"><b>12</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:40px;">Soft shapes, quiet depth.</h2>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:24px; flex:1;">
+
+    <!-- Radii -->
+    <div class="card" style="padding:32px;">
+      <div class="label" style="margin-bottom:24px;">RADII</div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:56px; height:56px; background:var(--sky-100); border:1px solid var(--sky-300); border-radius:8px;"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">SM · 8PX</div>
+            <div style="font-size:14px; color:var(--ink-700);">Inputs, tags, chips</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:56px; height:56px; background:var(--sky-100); border:1px solid var(--sky-300); border-radius:16px;"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">MD · 16PX</div>
+            <div style="font-size:14px; color:var(--ink-700);">Buttons, cells</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:56px; height:56px; background:var(--sky-100); border:1px solid var(--sky-300); border-radius:22px;"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">LG · 22PX</div>
+            <div style="font-size:14px; color:var(--ink-700);">Cards, surfaces</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:56px; height:56px; background:var(--sky-100); border:1px solid var(--sky-300); border-radius:999px;"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">PILL · 999PX</div>
+            <div style="font-size:14px; color:var(--ink-700);">CTAs, pills, badges</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elevation -->
+    <div class="card" style="padding:32px;">
+      <div class="label" style="margin-bottom:24px;">ELEVATION</div>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:64px; height:64px; background:#fff; border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,0.04);"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">SM</div>
+            <div style="font-size:14px; color:var(--ink-700);">Resting tiles, inputs</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:64px; height:64px; background:#fff; border-radius:14px; box-shadow:0 4px 16px rgba(15,23,42,0.06);"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">MD</div>
+            <div style="font-size:14px; color:var(--ink-700);">Hover, popovers</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:64px; height:64px; background:#fff; border-radius:14px; box-shadow:0 20px 50px rgba(15,23,42,0.08);"></div>
+          <div>
+            <div style="font-family:var(--mono); font-size:12px; color:var(--ink-500);">LG</div>
+            <div style="font-size:14px; color:var(--ink-700);">Modal, sheet, hero</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Iconography -->
+    <div class="card" style="padding:32px;">
+      <div class="label" style="margin-bottom:24px;">ICONOGRAPHY — 1.8PX LINE, ROUND</div>
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; color:var(--ink-700);">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a2 2 0 01-2 2H5a2 2 0 01-2-2V11z"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Home</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Diary</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Coach</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 9 8.5 12 2"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Journey</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A5.2 5.2 0 0112 4a5.2 5.2 0 018 6.2C20 17.5 12 22 12 22z"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Care</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Breath</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">Grid</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; background:var(--ink-50); border-radius:14px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
+          <span style="font-size:10px; color:var(--ink-500);">90sec</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>12 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13: APP ICON ============ -->
+<section class="slide dark" data-label="App Icon">
+  <div class="topbar">
+    <div class="eyebrow">11 · APP ICON & SURFACES</div>
+    <div class="page-num"><b>13</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; color:#fff; margin-bottom:12px;">On the home screen.</h2>
+  <p class="lead" style="color:rgba(255,255,255,0.7); margin-bottom:48px;">The mark becomes the icon. Always full-bleed gradient, always rounded-square on iOS, always Groundy centered.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:28px; flex:1;">
+
+    <!-- iOS -->
+    <div>
+      <div class="label" style="margin-bottom:20px; color:var(--sky-300);">iOS · ROUNDED SQUARE</div>
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px; background:rgba(255,255,255,0.04); border-radius:22px; border:1px solid rgba(255,255,255,0.06); min-height:320px;">
+        <div style="width:200px; height:200px; border-radius:46px; background:linear-gradient(135deg, #7DD3FC, #6366F1); display:flex; align-items:center; justify-content:center; box-shadow: 0 30px 80px rgba(99,102,241,0.4), inset 0 -10px 20px rgba(67,56,202,0.35), inset 0 10px 20px rgba(255,255,255,0.25);">
+          <svg width="130" height="130" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="20" fill="#34D399"/>
+            <ellipse cx="20" cy="20" rx="5" ry="6" fill="#34D399"/>
+            <ellipse cx="44" cy="20" rx="5" ry="6" fill="#34D399"/>
+            <path d="M 25 34 Q 27 31 29 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M 35 34 Q 37 31 39 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M 29 41 Q 32 43 35 41" stroke="#1E293B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="22" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+            <ellipse cx="42" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+          </svg>
+        </div>
+        <div style="font-family:var(--sans); font-size:14px; color:rgba(255,255,255,0.8); margin-top:16px;">Grounded</div>
+      </div>
+    </div>
+
+    <!-- Circle (Android/web) -->
+    <div>
+      <div class="label" style="margin-bottom:20px; color:var(--sky-300);">ANDROID · CIRCLE</div>
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px; background:rgba(255,255,255,0.04); border-radius:22px; border:1px solid rgba(255,255,255,0.06); min-height:320px;">
+        <div style="width:200px; height:200px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); display:flex; align-items:center; justify-content:center; box-shadow: 0 30px 80px rgba(99,102,241,0.4), inset 0 -10px 20px rgba(67,56,202,0.35), inset 0 10px 20px rgba(255,255,255,0.25);">
+          <svg width="130" height="130" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="20" fill="#34D399"/>
+            <ellipse cx="20" cy="20" rx="5" ry="6" fill="#34D399"/>
+            <ellipse cx="44" cy="20" rx="5" ry="6" fill="#34D399"/>
+            <path d="M 25 34 Q 27 31 29 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M 35 34 Q 37 31 39 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M 29 41 Q 32 43 35 41" stroke="#1E293B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="22" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+            <ellipse cx="42" cy="39" rx="3.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+          </svg>
+        </div>
+        <div style="font-family:var(--sans); font-size:14px; color:rgba(255,255,255,0.8); margin-top:16px;">Grounded</div>
+      </div>
+    </div>
+
+    <!-- Splash -->
+    <div>
+      <div class="label" style="margin-bottom:20px; color:var(--sky-300);">SPLASH · LAUNCH</div>
+      <div style="display:flex; flex-direction:column; padding:40px; background:linear-gradient(180deg, #FFFBF4, #F0F9FF); border-radius:22px; min-height:320px; position:relative; overflow:hidden; align-items:center; justify-content:center; gap:16px;">
+        <svg width="700" height="700" viewBox="0 0 700 700" style="position:absolute; right:-180px; top:-180px; opacity:0.4; pointer-events:none;">
+          <circle cx="350" cy="350" r="340" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+          <circle cx="350" cy="350" r="260" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+          <circle cx="350" cy="350" r="180" fill="none" stroke="#BAE6FD" stroke-width="1"/>
+        </svg>
+        <div style="width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); display:flex; align-items:center; justify-content:center; box-shadow: 0 20px 50px rgba(99,102,241,0.3), inset 0 -6px 12px rgba(67,56,202,0.35), inset 0 6px 12px rgba(255,255,255,0.25); z-index:1;">
+          <svg width="78" height="78" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="20" fill="#34D399"/>
+            <ellipse cx="20" cy="20" rx="5" ry="6" fill="#34D399"/>
+            <ellipse cx="44" cy="20" rx="5" ry="6" fill="#34D399"/>
+            <path d="M 25 34 Q 27 31 29 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M 35 34 Q 37 31 39 34" stroke="#1E293B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div style="font-family:var(--serif); font-size:54px; color:var(--ink-900); letter-spacing:-0.03em; z-index:1;">Grounded.</div>
+        <div class="caption" style="color:var(--ink-500); z-index:1; font-size:14px;">Take a breath. We're here.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug" style="color:rgba(255,255,255,0.4);">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>13 / 14</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14: DO / DON'T ============ -->
+<section class="slide" data-label="Do and Don't">
+  <div class="topbar">
+    <div class="eyebrow">12 · GUARDRAILS</div>
+    <div class="page-num"><b>14</b> / 14</div>
+  </div>
+
+  <h2 class="title" style="font-size:64px; margin-bottom:40px;">Do. Don't.</h2>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:32px; flex:1;">
+
+    <!-- Do -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <div style="width:40px; height:40px; border-radius:50%; background:var(--mint-100); display:flex; align-items:center; justify-content:center; color:var(--mint-500); font-size:20px; font-weight:700;">✓</div>
+        <span style="font-family:var(--serif); font-size:32px; color:#065F46;">Do this.</span>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg, #7DD3FC, #6366F1); flex-shrink:0;"></div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Let the mark breathe</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">Full gradient orb on cream or dark navy. 1× clear space.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:var(--cream); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <span style="font-family:var(--serif); font-size:22px; color:var(--ink-800);">Aa</span>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Pair Fraunces with Nunito</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">Serif for emotional peaks, sans for everything else.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:var(--sky-50); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--sky-600);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Invite, don't instruct</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">"Want to open SOS?" — not "Open SOS now."</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg, var(--mint-100), var(--amber-100)); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--ink-700); font-size:22px;">♡</div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Center Groundy's feeling</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">Groundy mirrors the user — always soft, always symmetric.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Don't -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <div style="width:40px; height:40px; border-radius:50%; background:#FEE2E2; display:flex; align-items:center; justify-content:center; color:var(--rose); font-size:20px; font-weight:700;">✗</div>
+        <span style="font-family:var(--serif); font-size:32px; color:#9F1239;">Never this.</span>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:#FEE2E2; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative;">
+          <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #FF0000, #FF00FF);"></div>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Don't recolor the mark</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">Sky → Indigo gradient only. No monochrome, no rainbow.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:#FEE2E2; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:Arial; font-size:26px; color:#7F1D1D; font-weight:900; font-style:italic;">Aa</div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Don't swap the typefaces</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">No Inter, no Arial, no Roboto, no Georgia italic hacks.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:#FEE2E2; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--rose); font-weight:900; font-size:22px;">!!!</div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Don't use alarm copy</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">No "Detected!", no exclamation marks, no medical claims.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px; display:flex; gap:18px; align-items:center;">
+        <div style="width:56px; height:56px; border-radius:14px; background:#FEE2E2; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="32" height="32" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="18" fill="#34D399"/>
+            <path d="M 22 40 Q 32 32 42 40" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:15px; color:var(--ink-800);">Don't make Groundy frown hard</div>
+          <p style="font-size:13px; color:var(--ink-500); margin:4px 0 0; line-height:1.5;">Worry shows as "alert" (eyes-X, pink), never sad mouth.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-slug">
+    <div class="wm"><span class="wm-mark"></span><span>GROUNDED · BRAND SYSTEM</span></div>
+    <div>14 / 14 · END</div>
+  </div>
+</section>
+
+</deck-stage>
+
+</body>
+</html>

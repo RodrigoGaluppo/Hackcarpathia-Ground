@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Grounded — Interactive Prototype</title>
+<link rel="stylesheet" href="shared.css" />
+<link rel="stylesheet" href="prototype.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+/* Groundy — cute, customizable, adaptive SVG character
+ * Props:
+ *   size:    px (width = height)
+ *   mood:    'calm' | 'happy' | 'sleepy' | 'anxious' | 'proud' | 'cozy'
+ *   level:   1..10  (subtle: bigger cheeks + sparkle halo at higher levels)
+ *   theme:   'mint' | 'peach' | 'sky' | 'lavender' | 'amber' | 'moss'
+ *   hat:     null | 'beanie' | 'flower' | 'crown' | 'leaf'
+ *   accessory: null | 'scarf' | 'bowtie' | 'headphones'
+ *   float:   bool — idle floating animation
+ *   interactive: bool — hover/press scale
+ *   onTap:   () => void
+ */
+function Groundy({
+  size = 160,
+  mood = 'calm',
+  level = 3,
+  theme = 'mint',
+  hat = null,
+  accessory = null,
+  float = true,
+  interactive = false,
+  onTap,
+  className = ''
+}) {
+  const [pressed, setPressed] = React.useState(false);
+
+  const palettes = {
+    mint:     { body: '#A7F3D0', belly: '#ECFDF5', shade: '#6EE7B7', cheek: '#FDA4AF', outline: '#0F3D2E' },
+    peach:    { body: '#FECACA', belly: '#FFF1F2', shade: '#FCA5A5', cheek: '#F472B6', outline: '#4A1D1D' },
+    sky:      { body: '#BAE6FD', belly: '#F0F9FF', shade: '#7DD3FC', cheek: '#FDA4AF', outline: '#0C2E4A' },
+    lavender: { body: '#DDD6FE', belly: '#F5F3FF', shade: '#C4B5FD', cheek: '#F9A8D4', outline: '#2E1065' },
+    amber:    { body: '#FDE68A', belly: '#FFFBEB', shade: '#FCD34D', cheek: '#FDA4AF', outline: '#422006' },
+    moss:     { body: '#BBF7D0', belly: '#F0FDF4', shade: '#86EFAC', cheek: '#FCA5A5', outline: '#14532D' },
+  };
+
+  // Mood presets: body color shift + eye/mouth shape
+  const moodMap = {
+    calm:    { eye: 'open', mouth: 'smile',  bodyTint: null,        overlay: null },
+    happy:   { eye: 'curve', mouth: 'grin',   bodyTint: null,        overlay: 'sparkle' },
+    sleepy:  { eye: 'closed', mouth: 'small', bodyTint: 'lavender',  overlay: 'zzz' },
+    anxious: { eye: 'worried', mouth: 'ohsmall', bodyTint: 'peach',  overlay: 'wobble' },
+    proud:   { eye: 'star', mouth: 'grin',   bodyTint: 'amber',      overlay: 'sparkle' },
+    cozy:    { eye: 'curve', mouth: 'smile',  bodyTint: null,        overlay: null },
+  };
+  const m = moodMap[mood] || moodMap.calm;
+  const effectiveTheme = m.bodyTint || theme;
+  const p = palettes[effectiveTheme] || palettes.mint;
+
+  // Halo intensity grows with level
+  const haloOpacity = Math.min(0.6, 0.15 + level * 0.05);
+  const cheekScale = 1 + Math.min(0.3, level * 0.03);
+
+  const handleTap = () => {
+    if (!onTap) return;
+    setPressed(true);
+    onTap();
+    setTimeout(() => setPressed(false), 480);
+  };
+
+  // Eye shapes
+  const renderEye = (cx) => {
+    const cy = 96;
+    if (m.eye === 'closed') {
+      return <path d={`M ${cx-8} ${cy} q 8 -6 16 0`} stroke={p.outline} strokeWidth="2.5" fill="none" strokeLinecap="round" />;
+    }
+    if (m.eye === 'curve') {
+      return <path d={`M ${cx-7} ${cy+2} q 7 -8 14 0`} stroke={p.outline} strokeWidth="2.5" fill="none" strokeLinecap="round" />;
+    }
+    if (m.eye === 'worried') {
+      return (
+        <g>
+          <ellipse cx={cx} cy={cy} rx="4" ry="5" fill={p.outline} />
+          <circle cx={cx+1.2} cy={cy-1.5} r="1.3" fill="#fff" />
+          <path d={`M ${cx-8} ${cy-8} q 8 -3 16 0`} stroke={p.outline} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        </g>
+      );
+    }
+    if (m.eye === 'star') {
+      return (
+        <g transform={`translate(${cx}, ${cy})`}>
+          <path d="M 0 -6 L 1.5 -1.5 L 6 0 L 1.5 1.5 L 0 6 L -1.5 1.5 L -6 0 L -1.5 -1.5 Z" fill={p.outline} />
+        </g>
+      );
+    }
+    // open (default)
+    return (
+      <g>
+        <ellipse cx={cx} cy={cy} rx="4.2" ry="5.4" fill={p.outline} className="groundy-blink" />
+        <circle cx={cx+1.4} cy={cy-1.8} r="1.4" fill="#fff" />
+      </g>
+    );
+  };
+
+  // Mouth shapes
+  const renderMouth = () => {
+    const cx = 100, cy = 112;
+    if (m.mouth === 'grin') {
+      return <path d={`M ${cx-10} ${cy} q 10 10 20 0 q -10 4 -20 0 z`} fill={p.outline} />;
+    }
+    if (m.mouth === 'small') {
+      return <path d={`M ${cx-4} ${cy} q 4 2 8 0`} stroke={p.outline} strokeWidth="2" fill="none" strokeLinecap="round" />;
+    }
+    if (m.mouth === 'ohsmall') {
+      return <ellipse cx={cx+4} cy={cy} rx="3.5" ry="3" fill={p.outline} />;
+    }
+    // smile
+    return <path d={`M ${cx-8} ${cy} q 8 8 16 0`} stroke={p.outline} strokeWidth="2.4" fill="none" strokeLinecap="round" />;
+  };
+
+  // Hats
+  const renderHat = () => {
+    if (hat === 'beanie') {
+      return (
+        <g>
+          <path d="M 55 60 Q 100 30 145 60 Q 148 72 140 76 L 60 76 Q 52 72 55 60 Z" fill="#6366F1" />
+          <rect x="55" y="72" width="90" height="10" rx="3" fill="#4F46E5" />
+          <circle cx="100" cy="34" r="7" fill="#FDE68A" />
+        </g>
+      );
+    }
+    if (hat === 'flower') {
+      return (
+        <g transform="translate(100, 56)">
+          <circle cx="-12" cy="0" r="8" fill="#FDA4AF" />
+          <circle cx="12" cy="0" r="8" fill="#FDA4AF" />
+          <circle cx="0" cy="-10" r="8" fill="#FDA4AF" />
+          <circle cx="-8" cy="8" r="8" fill="#FDA4AF" />
+          <circle cx="8" cy="8" r="8" fill="#FDA4AF" />
+          <circle cx="0" cy="0" r="6" fill="#FBBF24" />
+        </g>
+      );
+    }
+    if (hat === 'crown') {
+      return (
+        <g>
+          <path d="M 65 68 L 72 48 L 85 60 L 100 42 L 115 60 L 128 48 L 135 68 Z" fill="#FBBF24" stroke="#B45309" strokeWidth="1.5" />
+          <circle cx="85" cy="60" r="3" fill="#F43F5E" />
+          <circle cx="100" cy="52" r="3" fill="#10B981" />
+          <circle cx="115" cy="60" r="3" fill="#3B82F6" />
+        </g>
+      );
+    }
+    if (hat === 'leaf') {
+      return (
+        <g transform="translate(100, 58) rotate(-20)">
+          <path d="M 0 0 Q -18 -18 0 -28 Q 18 -18 0 0 Z" fill="#86EFAC" stroke="#14532D" strokeWidth="1.2" />
+          <path d="M 0 -2 L 0 -24" stroke="#14532D" strokeWidth="1" />
+        </g>
+      );
+    }
+    return null;
+  };
+
+  // Accessories
+  const renderAccessory = () => {
+    if (accessory === 'scarf') {
+      return (
+        <g>
+          <path d="M 55 135 Q 100 148 145 135 L 145 150 Q 100 162 55 150 Z" fill="#F43F5E" />
+          <path d="M 140 148 L 155 185 L 140 182 L 135 155 Z" fill="#BE123C" />
+          <path d="M 60 148 L 60 185 L 70 180 L 70 150 Z" fill="#BE123C" />
+        </g>
+      );
+    }
+    if (accessory === 'bowtie') {
+      return (
+        <g transform="translate(100, 140)">
+          <path d="M -16 -6 L -4 0 L -16 6 Z" fill="#4F46E5" />
+          <path d="M 16 -6 L 4 0 L 16 6 Z" fill="#4F46E5" />
+          <rect x="-5" y="-5" width="10" height="10" rx="2" fill="#6366F1" />
+        </g>
+      );
+    }
+    if (accessory === 'headphones') {
+      return (
+        <g>
+          <path d="M 56 90 Q 56 45 100 45 Q 144 45 144 90" stroke="#334155" strokeWidth="6" fill="none" strokeLinecap="round" />
+          <rect x="48" y="82" width="16" height="24" rx="4" fill="#F43F5E" />
+          <rect x="136" y="82" width="16" height="24" rx="4" fill="#F43F5E" />
+        </g>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <div
+      className={`groundy ${float ? 'groundy-float' : ''} ${pressed ? 'groundy-bounce' : ''} ${className}`}
+      style={{ width: size, height: size, cursor: interactive ? 'pointer' : 'default' }}
+      onClick={handleTap}
+    >
+      <svg viewBox="0 0 200 200" aria-label={`Groundy is feeling ${mood}`}>
+        <defs>
+          <radialGradient id={`g-halo-${effectiveTheme}`} cx="50%" cy="55%" r="55%">
+            <stop offset="0%" stopColor={p.body} stopOpacity={haloOpacity} />
+            <stop offset="100%" stopColor={p.body} stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={`g-body-${effectiveTheme}`} cx="35%" cy="35%" r="75%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+            <stop offset="25%" stopColor={p.body} stopOpacity="1" />
+            <stop offset="100%" stopColor={p.shade} stopOpacity="1" />
+          </radialGradient>
+        </defs>
+
+        {/* Halo (grows with level) */}
+        <circle cx="100" cy="110" r="95" fill={`url(#g-halo-${effectiveTheme})`} />
+
+        {/* Shadow */}
+        <ellipse cx="100" cy="178" rx="44" ry="6" fill={p.outline} opacity="0.12" />
+
+        <g className="groundy-sway">
+          {/* Little feet */}
+          <ellipse cx="82" cy="172" rx="11" ry="6" fill={p.shade} />
+          <ellipse cx="118" cy="172" rx="11" ry="6" fill={p.shade} />
+
+          {/* Body — soft tangerine-shape (rounded, a tiny bit taller than wide) */}
+          <path
+            d="M 100 42
+               C 62 42, 38 70, 38 112
+               C 38 154, 66 174, 100 174
+               C 134 174, 162 154, 162 112
+               C 162 70, 138 42, 100 42 Z"
+            fill={`url(#g-body-${effectiveTheme})`}
+            stroke={p.outline}
+            strokeWidth="2.5"
+            strokeOpacity="0.4"
+          />
+
+          {/* Belly patch */}
+          <ellipse cx="100" cy="128" rx="34" ry="30" fill={p.belly} opacity="0.75" />
+
+          {/* Ears / tufts */}
+          <path d="M 62 58 Q 55 38 72 42 Q 78 52 75 62 Z" fill={p.shade} stroke={p.outline} strokeOpacity="0.3" strokeWidth="1.5" />
+          <path d="M 138 58 Q 145 38 128 42 Q 122 52 125 62 Z" fill={p.shade} stroke={p.outline} strokeOpacity="0.3" strokeWidth="1.5" />
+
+          {/* Cheeks — grow subtly with level */}
+          <ellipse cx="72" cy="112" rx={8 * cheekScale} ry={5 * cheekScale} fill={p.cheek} opacity="0.75" />
+          <ellipse cx="128" cy="112" rx={8 * cheekScale} ry={5 * cheekScale} fill={p.cheek} opacity="0.75" />
+
+          {/* Arms — tiny */}
+          <ellipse cx="44" cy="128" rx="8" ry="10" fill={p.shade} />
+          <ellipse cx="156" cy="128" rx="8" ry="10" fill={p.shade} />
+
+          {/* Face */}
+          {renderEye(84)}
+          {renderEye(116)}
+          {renderMouth()}
+
+          {/* Highlight on body */}
+          <ellipse cx="78" cy="78" rx="14" ry="10" fill="#FFFFFF" opacity="0.5" />
+
+          {/* Accessories */}
+          {renderAccessory()}
+
+          {/* Hat */}
+          {renderHat()}
+        </g>
+
+        {/* Overlays: sparkles / zzz / wobble */}
+        {m.overlay === 'sparkle' && (
+          <g>
+            <g style={{ animation: 'g-sparkle 1.8s ease-in-out infinite', transformOrigin: '40px 55px' }}>
+              <path d="M 40 55 L 42 62 L 49 64 L 42 66 L 40 73 L 38 66 L 31 64 L 38 62 Z" fill="#FBBF24" />
+            </g>
+            <g style={{ animation: 'g-sparkle 2.2s ease-in-out infinite 0.4s', transformOrigin: '162px 62px' }}>
+              <path d="M 162 62 L 163.5 66 L 168 67.5 L 163.5 69 L 162 73 L 160.5 69 L 156 67.5 L 160.5 66 Z" fill="#FBBF24" />
+            </g>
+            <g style={{ animation: 'g-sparkle 2s ease-in-out infinite 0.8s', transformOrigin: '170px 130px' }}>
+              <circle cx="170" cy="130" r="2.5" fill="#FBBF24" />
+            </g>
+          </g>
+        )}
+        {m.overlay === 'zzz' && (
+          <g style={{ fontFamily: 'Fraunces, serif', fontSize: '18px', fill: p.outline, fillOpacity: 0.7 }}>
+            <text x="148" y="52" style={{ animation: 'g-zzz 3s ease-in-out infinite' }}>z</text>
+            <text x="160" y="40" fontSize="14" style={{ animation: 'g-zzz 3s ease-in-out infinite 0.6s' }}>z</text>
+            <text x="170" y="30" fontSize="11" style={{ animation: 'g-zzz 3s ease-in-out infinite 1.2s' }}>z</text>
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+window.Groundy = Groundy;
+
+
+
+
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* --- Icons (inline SVG) --- */
+const Icon = {
+  home: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>,
+  book: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4 4a2 2 0 012-2h12a2 2 0 012 2v18l-4-2-4 2-4-2-4 2V4z"/></svg>,
+  chat: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M21 12a8 8 0 01-11.5 7.1L3 21l1.9-6.5A8 8 0 1121 12z"/></svg>,
+  star: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/></svg>,
+  flame: (p) => <svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M12 2c0 4-4 5-4 10a4 4 0 008 0c0-2-1-3-1-5 3 2 5 5 5 9a8 8 0 11-16 0c0-7 8-8 8-14z"/></svg>,
+  zap: (p) => <svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>,
+  shield: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 2l8 3v7c0 5-4 9-8 10-4-1-8-5-8-10V5l8-3z"/><path d="M12 8v4M12 16v.01"/></svg>,
+  chevronL: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M15 18l-6-6 6-6"/></svg>,
+  chevronR: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M9 18l6-6-6-6"/></svg>,
+  mic: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4"/></svg>,
+  send: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>,
+  heart: (p) => <svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M12 21s-8-5.5-8-11a5 5 0 019-3 5 5 0 019 3c0 5.5-8 11-8 11z"/></svg>,
+  moon: (p) => <svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>,
+  wind: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M9 5a2 2 0 113 2H2M14 20a2 2 0 102-3H2M17 10a3 3 0 115 2H2"/></svg>,
+  drop: (p) => <svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M12 2C8 8 5 11 5 15a7 7 0 0014 0c0-4-3-7-7-13z"/></svg>,
+  grid: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>,
+  check: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 12l5 5L20 7"/></svg>,
+  watch: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M8 6V3h8v3M8 18v3h8v-3"/></svg>,
+  phone: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>,
+  trophy: (p) => <svg viewBox="0 0 24 24" fill="currentColor" {...p}><path d="M6 4h12v6a6 6 0 01-12 0V4zM4 4v3a3 3 0 003 3M20 4v3a3 3 0 01-3 3M9 17h6v3H9z"/></svg>,
+  plus: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 5v14M5 12h14"/></svg>,
+  settings: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 01-.2 1.7l2 1.5-2 3.5-2.3-.9a7 7 0 01-3 1.7l-.5 2.5h-4l-.5-2.5a7 7 0 01-3-1.7l-2.3.9-2-3.5 2-1.5A7 7 0 015 12a7 7 0 01.2-1.7l-2-1.5 2-3.5 2.3.9a7 7 0 013-1.7l.5-2.5h4l.5 2.5a7 7 0 013 1.7l2.3-.9 2 3.5-2 1.5A7 7 0 0119 12z"/></svg>,
+  lock: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>,
+};
+
+/* --- Groundy wrapper (character-driven) --- */
+function Orb({ size = 120, mood = 'calm', float = true, className = '', theme = 'mint', level = 4, hat = null, accessory = null, onTap = null }) {
+  // Map legacy moods to new Groundy moods
+  const moodMap = { calm: 'calm', happy: 'happy', sleepy: 'sleepy', anxious: 'anxious', listening: 'happy', proud: 'proud', cozy: 'cozy' };
+  const m = moodMap[mood] || 'calm';
+  const G = window.Groundy;
+  if (!G) return <div style={{ width: size, height: size }} />;
+  return <G size={size} mood={m} theme={theme} level={level} hat={hat} accessory={accessory} float={float} interactive={!!onTap} onTap={onTap} className={className} />;
+}
+
+/* --- Phone Frame --- */
+function PhoneFrame({ children }) {
+  return (
+    <div className="phone-frame">
+      <div className="phone-notch" />
+      <div className="phone-status">
+        <span>9:41</span>
+        <span>● ◐ ▌</span>
+      </div>
+      <div className="ph-screen">{children}</div>
+    </div>
+  );
+}
+
+/* --- Bottom nav --- */
+function BottomNav({ active, onChange, onFab }) {
+  return (
+    <div className="bottom-nav">
+      <button className={`nav-btn ${active==='home'?'active':''}`} onClick={() => onChange('home')}>
+        <Icon.home /><span>Home</span>
+      </button>
+      <button className={`nav-btn ${active==='diary'?'active':''}`} onClick={() => onChange('diary')}>
+        <Icon.book /><span>Diary</span>
+      </button>
+      <button className="fab" onClick={onFab} aria-label="Check in"><Icon.plus /></button>
+      <button className={`nav-btn ${active==='coach'?'active':''}`} onClick={() => onChange('coach')}>
+        <Icon.chat /><span>Coach</span>
+      </button>
+      <button className={`nav-btn ${active==='journey'?'active':''}`} onClick={() => onChange('journey')}>
+        <Icon.star /><span>Journey</span>
+      </button>
+    </div>
+  );
+}
+
+/* =========================
+   SCREENS
+========================= */
+
+/* -- Onboarding -- */
+function OnbWelcome({ onNext }) {
+  return (
+    <div className="onb-slide" style={{ justifyContent: 'space-between', background: 'linear-gradient(180deg, #ECFDF5 0%, #FFFBF4 60%)' }}>
+      <div />
+      <div>
+        <Orb size={180} mood="happy" theme="mint" hat="flower" />
+        <h2>Meet Groundy.</h2>
+        <p>A calm little friend for the moments when your mind won't slow down.</p>
+      </div>
+      <div style={{ width: '100%' }}>
+        <div className="onb-progress">
+          <div className="onb-dot active" /><div className="onb-dot" /><div className="onb-dot" /><div className="onb-dot" />
+        </div>
+        <button className="btn-primary mint" onClick={onNext}>Say hi to Groundy</button>
+        <button className="btn-secondary">I already have an account</button>
+      </div>
+    </div>
+  );
+}
+function OnbName({ onNext }) {
+  const [name, setName] = useState('Maya');
+  return (
+    <div className="onb-slide" style={{ justifyContent: 'space-between' }}>
+      <div />
+      <div>
+        <Orb size={140} mood="happy" theme="mint" />
+        <h2>What should I call you?</h2>
+        <p>Just your first name. It never leaves this device.</p>
+        <input className="text-input" style={{ marginTop: 24, textAlign: 'center' }} value={name} onChange={e => setName(e.target.value)} />
+      </div>
+      <div style={{ width: '100%' }}>
+        <div className="onb-progress">
+          <div className="onb-dot" /><div className="onb-dot active" /><div className="onb-dot" /><div className="onb-dot" />
+        </div>
+        <button className="btn-primary mint" onClick={onNext}>Continue</button>
+      </div>
+    </div>
+  );
+}
+function OnbTier({ onNext }) {
+  const [tier, setTier] = useState('tier3');
+  const tiers = [
+    { id: 'tier1', name: 'Just my phone', sub: 'Self-report only', icon: <Icon.phone /> },
+    { id: 'tier2', name: 'Fitness band', sub: 'Mi Band, Fitbit', icon: <Icon.heart /> },
+    { id: 'tier3', name: 'Smart watch', sub: 'Apple Watch, Pixel Watch', icon: <Icon.watch /> },
+  ];
+  return (
+    <div className="onb-slide" style={{ justifyContent: 'space-between' }}>
+      <div />
+      <div style={{ width: '100%' }}>
+        <h2 style={{ marginTop: 0 }}>What do you wear?</h2>
+        <p>We use what you have. No pressure to buy anything.</p>
+        <div style={{ display: 'grid', gap: 10, marginTop: 24, textAlign: 'left' }}>
+          {tiers.map(t => (
+            <button key={t.id} onClick={() => setTier(t.id)}
+              style={{
+                padding: 16, borderRadius: 16,
+                border: tier===t.id ? '2px solid var(--sky-500)' : '1px solid var(--line)',
+                background: tier===t.id ? '#F0F9FF' : '#fff',
+                display: 'flex', alignItems: 'center', gap: 14,
+              }}>
+              <div style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--sky-50)', color: 'var(--sky-600)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {React.cloneElement(t.icon, { width: 22, height: 22 })}
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink-800)' }}>{t.name}</div>
+                <div style={{ fontSize: 11, color: 'var(--ink-500)' }}>{t.sub}</div>
+              </div>
+              {tier === t.id && <Icon.check width={18} height={18} style={{ color: 'var(--sky-600)' }} />}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div style={{ width: '100%' }}>
+        <div className="onb-progress">
+          <div className="onb-dot" /><div className="onb-dot" /><div className="onb-dot active" /><div className="onb-dot" />
+        </div>
+        <button className="btn-primary mint" onClick={onNext}>Continue</button>
+      </div>
+    </div>
+  );
+}
+function OnbTrust({ onNext }) {
+  return (
+    <div className="onb-slide" style={{ justifyContent: 'space-between' }}>
+      <div />
+      <div style={{ width: '100%' }}>
+        <div style={{ width: 72, height: 72, borderRadius: 20, background: '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', color: 'var(--indigo-600)' }}>
+          <Icon.shield width={32} height={32} />
+        </div>
+        <h2>Your turn to trust me.</h2>
+        <p style={{ maxWidth: 280, margin: '12px auto 0' }}>Everything runs on your phone. No cloud, no account, nothing sold, ever. You can export or delete at any time.</p>
+        <div style={{ textAlign: 'left', marginTop: 28, display: 'grid', gap: 10 }}>
+          {[
+            'Journaling stays on-device, encrypted',
+            'No ads, no tracking, no data sales',
+            'One tap to export or delete everything',
+            'Optional parental mode for under-18',
+          ].map((t, i) => (
+            <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: 13, color: 'var(--ink-700)' }}>
+              <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--sky-100)', color: 'var(--sky-700)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon.check width={12} height={12} />
+              </div>
+              {t}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ width: '100%' }}>
+        <div className="onb-progress">
+          <div className="onb-dot" /><div className="onb-dot" /><div className="onb-dot" /><div className="onb-dot active" />
+        </div>
+        <button className="btn-primary mint" onClick={onNext}>Enter Grounded</button>
+      </div>
+    </div>
+  );
+}
+
+/* -- Home -- */
+function HomeView({ state, setTab, onSOS, onSim }) {
+  // Adaptive mood: derived from simulated "recent data"
+  // - Poor sleep proxy -> sleepy, recent anxious entry -> anxious, streak>7 -> proud/cozy, else calm
+  const derivedMood = React.useMemo(() => {
+    if (state.streak >= 14) return 'proud';
+    if (state.streak >= 7) return 'cozy';
+    return 'calm';
+  }, [state.streak]);
+
+  const [mood, setMood] = useState(derivedMood);
+  const [greeting, setGreeting] = useState("Calm baseline. Sleep was restful, worry down 12%.");
+  React.useEffect(() => { setMood(derivedMood); }, [derivedMood]);
+
+  const handleTap = () => {
+    setMood('happy');
+    setGreeting("Hehe, that tickles! You're doing great today.");
+    setTimeout(() => { setMood(derivedMood); setGreeting("Calm baseline. Sleep was restful, worry down 12%."); }, 3500);
+  };
+
+  return (
+    <div className="ph-body fade-in" style={{ padding: '52px 20px 0' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', paddingTop: 8 }}>
+        <div className="greeting">
+          <h1>Hi, Maya.</h1>
+          <div className="greeting-pills">
+            <span className="pill sky"><Icon.flame width={12} height={12}/> {state.streak} days</span>
+            <span className="pill amber">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 6h6l-5 5 2 9-7-4-7 4 2-9-5-5h6z"/></svg>
+              {state.sparks}
+            </span>
+            <span className="pill mint">Lvl {state.level}</span>
+          </div>
+        </div>
+        <button onClick={() => state.setTier(state.tier === 'tier3' ? 'tier1' : 'tier3')}
+          style={{ width: 40, height: 40, borderRadius: '50%', border: '1px solid var(--line)', background: '#fff', color: 'var(--ink-600)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {state.tier === 'tier3' ? <Icon.watch width={18} height={18} style={{ color: 'var(--sky-500)' }} /> : <Icon.phone width={18} height={18} />}
+        </button>
+      </div>
+
+      {/* Groundy hero */}
+      <div className="orb-hero">
+        <div className="ring" />
+        <Orb size={180} mood={mood} theme={state.wardrobe.theme} hat={state.wardrobe.hat} accessory={state.wardrobe.accessory} level={state.level} onTap={handleTap} />
+      </div>
+      <div style={{ textAlign: 'center', fontSize: 13, color: 'var(--ink-600)', margin: '0 12px 20px', minHeight: 40, lineHeight: 1.5, fontWeight: 500 }}>
+        {greeting}
+      </div>
+
+      {/* Calm Meter */}
+      <div className="calm-meter">
+        <div className="top">
+          <span>Calm Score</span>
+          <span className="conf">● {state.tier === 'tier3' ? 'High confidence' : 'Low confidence'}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+          <div className="big">72<span style={{ fontSize: 14, color: 'var(--ink-400)', fontWeight: 500 }}>/100</span></div>
+          <div style={{ fontSize: 11, color: 'var(--ink-500)' }}>+4 since morning</div>
+        </div>
+        <div className="bar"><i style={{ width: '72%' }} /></div>
+      </div>
+
+      {/* SOS */}
+      <div style={{ marginTop: 16 }}>
+        <button className="sos-cta" onClick={onSOS}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ width: 40, height: 40, borderRadius: 14, background: '#fff', color: 'var(--indigo-600)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Icon.shield width={20} height={20} />
+            </div>
+            <div style={{ textAlign: 'left' }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink-800)' }}>Need a moment?</div>
+              <div style={{ fontSize: 11, color: 'var(--ink-500)' }}>Grounding SOS · under 3 minutes</div>
+            </div>
+          </div>
+          <Icon.chevronR width={18} height={18} style={{ color: 'var(--ink-400)' }} />
+        </button>
+      </div>
+
+      {/* Signals */}
+      <div className="label" style={{ marginTop: 24, marginBottom: 10, paddingLeft: 4 }}>
+        Signals · {state.tier === 'tier3' ? 'Watch + Phone' : 'Phone only'}
+      </div>
+      <div style={{ display: 'grid', gap: 10 }}>
+        {state.tier === 'tier3' && (
+          <div className="card signal-card">
+            <div className="signal-icon" style={{ background: '#FEE2E2', color: 'var(--rose-500)' }}>
+              <Icon.heart width={20} height={20} />
+            </div>
+            <div className="signal-main">
+              <div className="row"><span className="name">Resting HR</span><span className="val" style={{ color: 'var(--rose-500)' }}>62 bpm</span></div>
+              <div className="sub">Apple Watch · stable baseline</div>
+            </div>
+          </div>
+        )}
+        <div className="card signal-card">
+          <div className="signal-icon" style={{ background: '#DBEAFE', color: 'var(--sky-600)' }}>
+            <Icon.moon width={20} height={20} />
+          </div>
+          <div className="signal-main">
+            <div className="row"><span className="name">Sleep</span><span className="val" style={{ color: 'var(--sky-600)' }}>7h 15m</span></div>
+            <div className="sub">{state.tier === 'tier3' ? 'Deep sleep +20m · Groundy slept well too' : 'Phone usage proxy'}</div>
+          </div>
+        </div>
+        <button className="card signal-card" onClick={onSim} style={{ cursor: 'pointer', textAlign: 'left', width: '100%', border: '1px solid var(--line)' }}>
+          <div className="signal-icon" style={{ background: '#EEF2FF', color: 'var(--indigo-500)' }}>
+            <Icon.zap width={20} height={20} />
+          </div>
+          <div className="signal-main">
+            <div className="row"><span className="name">Watch a scenario</span><span className="val" style={{ color: 'var(--indigo-500)', fontSize: 11 }}>2 min ►</span></div>
+            <div className="sub">See how Grounded helps in the moment</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* -- Diary -- */
+function DiaryView({ state, onNewVoice }) {
+  return (
+    <div className="ph-body fade-in" style={{ padding: '52px 20px 0' }}>
+      <h1 style={{ fontSize: 26, fontWeight: 700, color: 'var(--ink-800)', margin: '8px 0 4px', letterSpacing: '-0.01em' }}>Private Diary</h1>
+      <p style={{ fontSize: 12, color: 'var(--ink-500)', margin: '0 0 20px' }}>
+        <Icon.lock width={11} height={11} style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }} />
+        Encrypted · on-device only
+      </p>
+
+      <div className="diary-input">
+        <textarea placeholder="How was your day? (processed locally)" />
+        <div className="bar">
+          <button onClick={onNewVoice} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--ink-50)', color: 'var(--ink-700)', padding: '8px 14px', borderRadius: 999, fontSize: 12, fontWeight: 600, border: 0 }}>
+            <Icon.mic width={14} height={14} /> Voice note
+          </button>
+          <button style={{ background: 'var(--sky-500)', color: '#fff', width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 0 }}>
+            <Icon.send width={14} height={14} />
+          </button>
+        </div>
+      </div>
+
+      <div className="label" style={{ margin: '24px 0 12px', paddingLeft: 4 }}>Recent memories · AI sorted</div>
+
+      {state.entries.map(e => (
+        <div key={e.id} className="entry-card">
+          <div className="entry-head">
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+              <div className="entry-avatar" style={{ background: e.type === 'system' ? '#EEF2FF' : '#F0F9FF', color: e.type === 'system' ? 'var(--indigo-600)' : 'var(--sky-600)' }}>
+                {e.type === 'system' ? <Icon.zap width={14} height={14} /> : <Icon.mic width={14} height={14} />}
+              </div>
+              <div>
+                <div className="entry-title">{e.title}</div>
+                <div className="entry-time">{e.time}</div>
+              </div>
+            </div>
+            {e.duration && <span style={{ background: 'var(--ink-50)', color: 'var(--ink-500)', fontSize: 10, fontWeight: 700, padding: '4px 8px', borderRadius: 8 }}>{e.duration}</span>}
+          </div>
+          <div className={`summary-box ${e.type === 'system' ? 'indigo' : 'sky'}`}>
+            <Icon.zap width={11} height={11} style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }} />
+            <b>Summary:</b> {e.summary}
+          </div>
+          <div className="entry-tags">{e.tags.map((t, i) => <span key={i} className="entry-tag">{t}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* -- Voice recording state -- */
+function VoiceView({ onDone }) {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => { const id = setInterval(() => setElapsed(e => e + 1), 1000); return () => clearInterval(id); }, []);
+  return (
+    <div className="ph-body fade-in" style={{ padding: '60px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%' }}>
+      <div className="label">Recording · on-device</div>
+      <div style={{ position: 'relative', margin: '60px 0 40px' }}>
+        <div style={{ position: 'absolute', inset: -40, borderRadius: '50%', background: 'radial-gradient(circle, rgba(244,63,94,0.15), transparent 70%)', animation: 'pulseRing 2s ease-out infinite' }} />
+        <div style={{ width: 120, height: 120, borderRadius: '50%', background: 'linear-gradient(135deg, #F43F5E, #BE123C)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', boxShadow: '0 20px 40px rgba(244,63,94,0.3)' }}>
+          <Icon.mic width={44} height={44} />
+        </div>
+      </div>
+      <div style={{ fontFamily: 'var(--mono)', fontSize: 36, fontWeight: 600, color: 'var(--ink-800)', letterSpacing: '0.02em' }}>
+        0:{String(elapsed).padStart(2, '0')}
+      </div>
+      <div style={{ display: 'flex', gap: 4, margin: '24px 0', height: 40, alignItems: 'center' }}>
+        {Array.from({ length: 24 }).map((_, i) => (
+          <div key={i} style={{ width: 3, height: `${20 + Math.sin(i + elapsed) * 15 + Math.random() * 10}px`, background: 'var(--rose-500)', borderRadius: 2, opacity: 0.6 + Math.random() * 0.4 }} />
+        ))}
+      </div>
+      <p style={{ fontSize: 13, color: 'var(--ink-500)', textAlign: 'center', maxWidth: 280 }}>Speak freely. I'll transcribe and summarize when you're done — privately.</p>
+      <div style={{ flex: 1 }} />
+      <button className="btn-primary" onClick={onDone} style={{ marginBottom: 20 }}>Done</button>
+    </div>
+  );
+}
+
+/* -- Check-in -- */
+function CheckInView({ onComplete }) {
+  const [mood, setMood] = useState(2);
+  const [anxiety, setAnxiety] = useState(4);
+  const [energy, setEnergy] = useState(6);
+  const [sleep, setSleep] = useState(7);
+  const emojis = ['😭', '😟', '😐', '🙂', '😁'];
+  return (
+    <div className="ph-body fade-in" style={{ padding: '52px 20px 0' }}>
+      <div style={{ textAlign: 'center', marginTop: 8 }}>
+        <h1 style={{ fontSize: 26, fontWeight: 700, color: 'var(--ink-800)', margin: '0 0 4px', letterSpacing: '-0.01em' }}>How are you?</h1>
+        <p style={{ fontSize: 12, color: 'var(--ink-500)', margin: 0 }}>Takes 30 seconds · +50 Sparks</p>
+      </div>
+
+      <div className="card" style={{ marginTop: 24, padding: 18 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-700)', marginBottom: 14 }}>Overall mood</div>
+        <div className="mood-row">
+          {emojis.map((e, i) => (
+            <button key={i} className={`mood-btn ${mood === i ? 'selected' : ''}`} onClick={() => setMood(i)}>{e}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="slider-card" style={{ marginTop: 12 }}>
+        <div className="slider-label"><span>Anxiety</span><span className="n" style={{ color: 'var(--indigo-500)' }}>{anxiety}/10</span></div>
+        <input type="range" min="1" max="10" value={anxiety} onChange={e => setAnxiety(+e.target.value)} className="indigo" />
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--ink-400)', marginTop: 8, fontWeight: 600 }}>
+          <span>Calm</span><span>Panic</span>
+        </div>
+      </div>
+
+      <div className="slider-card" style={{ marginTop: 12 }}>
+        <div className="slider-label"><span>Energy</span><span className="n" style={{ color: 'var(--sky-500)' }}>{energy}/10</span></div>
+        <input type="range" min="1" max="10" value={energy} onChange={e => setEnergy(+e.target.value)} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--ink-400)', marginTop: 8, fontWeight: 600 }}>
+          <span>Exhausted</span><span>Wired</span>
+        </div>
+      </div>
+
+      <div className="slider-card" style={{ marginTop: 12 }}>
+        <div className="slider-label"><span>Sleep quality</span><span className="n" style={{ color: 'var(--sky-500)' }}>{sleep}/10</span></div>
+        <input type="range" min="1" max="10" value={sleep} onChange={e => setSleep(+e.target.value)} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--ink-400)', marginTop: 8, fontWeight: 600 }}>
+          <span>Awful</span><span>Restful</span>
+        </div>
+      </div>
+
+      <button className="btn-primary" style={{ marginTop: 20, marginBottom: 20 }} onClick={onComplete}>
+        <Icon.check width={16} height={16} style={{ display: 'inline', verticalAlign: '-3px', marginRight: 8 }} />
+        Save & earn 50 Sparks
+      </button>
+    </div>
+  );
+}
+
+/* -- Coach -- */
+function CoachView({ state }) {
+  const [messages, setMessages] = useState([
+    { role: 'memory', text: 'Context synced · 3 recent entries, 1 SOS recovery' },
+    { role: 'ai', text: "Hi Maya. I noticed you got through yesterday's spike with the Focus Dots — that's the second Tuesday in a row that worked. How are you holding up today?" },
+  ]);
+  const [input, setInput] = useState('');
+  const [mood, setMood] = useState('calm');
+  const endRef = useRef(null);
+
+  const send = () => {
+    if (!input.trim()) return;
+    setMessages([...messages, { role: 'me', text: input }]);
+    setInput('');
+    setMood('listening');
+    setTimeout(() => {
+      setMessages(prev => [...prev, { role: 'ai', text: "I hear you. Want to name the feeling, or would a 90-second grounding help more right now?" }]);
+      setMood('happy');
+    }, 1200);
+  };
+  useEffect(() => { endRef.current?.scrollTo?.(0, 99999); }, [messages]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', paddingTop: 52 }}>
+      <div className="coach-head" style={{ top: 0 }}>
+        <Orb size={40} mood={mood} float={false} />
+        <div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink-800)' }}>Groundy</div>
+          <div style={{ fontSize: 10, color: 'var(--sky-600)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em' }}>● On-device AI</div>
+        </div>
+      </div>
+      <div ref={endRef} style={{ flex: 1, overflowY: 'auto', padding: '20px 20px 100px', display: 'flex', flexDirection: 'column' }}>
+        {messages.map((m, i) => <div key={i} className={`bubble ${m.role}`}>{m.text}</div>)}
+      </div>
+      <div style={{ position: 'absolute', bottom: 92, left: 0, right: 0, padding: '12px 20px', background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(12px)', borderTop: '1px solid var(--line)' }}>
+        <div style={{ position: 'relative' }}>
+          <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()}
+            placeholder="Write privately to Groundy..."
+            style={{ width: '100%', padding: '12px 44px 12px 16px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--ink-50)', fontSize: 13, outline: 'none' }} />
+          <button onClick={send} style={{ position: 'absolute', right: 4, top: 4, width: 32, height: 32, borderRadius: '50%', background: 'var(--sky-500)', color: '#fff', border: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon.send width={14} height={14} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* -- Journey -- */
+function JourneyView({ state, onCustomize, onSettings, justEarned }) {
+  const days = ['M','T','W','T','F','S','S'];
+  const activeDays = [true, true, true, true, false, false, false];
+  const progress = Math.min(100, ((state.streak % 3) / 3) * 100 + 33);
+  return (
+    <div className="ph-body fade-in" style={{ padding: '52px 20px 0' }}>
+      <div style={{ textAlign: 'center', position: 'relative', marginTop: 8 }}>
+        {justEarned && (
+          <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: '#FEF3C7', color: '#92400E', padding: '4px 12px', borderRadius: 999, fontSize: 11, fontWeight: 700, border: '1px solid #FCD34D', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 6h6l-5 5 2 9-7-4-7 4 2-9-5-5h6z"/></svg>
+            +50 gems!
+          </div>
+        )}
+        <h1 style={{ fontSize: 26, fontWeight: 800, color: 'var(--ink-800)', margin: 0, letterSpacing: '-0.02em' }}>Your Journey</h1>
+        <p style={{ fontSize: 12, color: 'var(--ink-500)', margin: '2px 0 20px' }}>Every action makes Groundy a little stronger.</p>
+      </div>
+
+      {/* Level + gems dashboard — warm card instead of dark */}
+      <div style={{
+        background: 'linear-gradient(140deg, #FFFBEB 0%, #FEF3C7 55%, #FDE68A 100%)',
+        border: '1px solid #FCD34D',
+        borderRadius: 28,
+        padding: 20,
+        position: 'relative',
+        overflow: 'hidden',
+      }}>
+        <div style={{ position: 'absolute', top: -20, right: -20, width: 120, height: 120, borderRadius: '50%', background: 'rgba(251,191,36,0.15)' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, position: 'relative' }}>
+          <div style={{ position: 'relative' }}>
+            <Orb size={78} mood="proud" theme={state.wardrobe.theme} hat={state.wardrobe.hat} accessory={state.wardrobe.accessory} level={state.level} float={false} />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 10, fontWeight: 800, color: '#92400E', letterSpacing: '0.14em', textTransform: 'uppercase' }}>Level {state.level}</div>
+            <div style={{ fontSize: 28, fontWeight: 800, color: '#78350F', letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: 6, lineHeight: 1.1, marginTop: 2 }}>
+              {state.sparks}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l4 6h6l-5 5 2 9-7-4-7 4 2-9-5-5h6z"/></svg>
+            </div>
+            <div style={{ fontSize: 11, color: '#92400E', marginTop: 2 }}>Gems earned</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 14, position: 'relative' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, fontWeight: 700, color: '#92400E', marginBottom: 6 }}>
+            <span>Progress to Level {state.level + 1}</span>
+            <span>{Math.round(progress)}%</span>
+          </div>
+          <div style={{ height: 8, background: 'rgba(120,53,15,0.12)', borderRadius: 999, overflow: 'hidden' }}>
+            <div style={{ width: `${progress}%`, height: '100%', background: 'linear-gradient(90deg, #F59E0B, #FBBF24)', borderRadius: 999, boxShadow: '0 0 8px rgba(251,191,36,0.5)' }} />
+          </div>
+        </div>
+      </div>
+
+      <div className="streak-card" style={{ marginTop: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink-800)' }}>Weekly streak</div>
+            <div style={{ fontSize: 11, color: 'var(--ink-500)', marginTop: 2 }}>Don't break the chain 🌱</div>
+          </div>
+          <span className="pill sky"><Icon.flame width={12} height={12} /> {state.streak}</span>
+        </div>
+        <div className="streak-dots">
+          {days.map((d, i) => (
+            <div key={i} className="streak-day">
+              <div className={`streak-dot ${activeDays[i] ? 'done' : 'pending'}`}>
+                {activeDays[i] ? <Icon.check width={14} height={14} /> : d}
+              </div>
+              <span className="label" style={{ color: activeDays[i] ? 'var(--sky-600)' : 'var(--ink-300)' }}>{d}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="label" style={{ margin: '24px 0 10px', paddingLeft: 4 }}>Today's quests</div>
+      <div style={{ display: 'grid', gap: 8 }}>
+        <div className="quest">
+          <div className="quest-icon" style={{ background: '#D1FAE5', color: '#065F46' }}><Icon.check width={18} height={18} /></div>
+          <div className="quest-body"><div className="qt">Morning check-in</div><div className="qs">Completed · 9:04am</div></div>
+          <span className="quest-reward done">+50</span>
+        </div>
+        <div className="quest">
+          <div className="quest-icon" style={{ background: '#FEF3C7', color: '#92400E' }}><Icon.wind width={18} height={18} /></div>
+          <div className="quest-body"><div className="qt">5-minute breathing</div><div className="qs">Before bed</div></div>
+          <span className="quest-reward">+25</span>
+        </div>
+        <div className="quest">
+          <div className="quest-icon" style={{ background: '#EEF2FF', color: 'var(--indigo-600)' }}><Icon.book width={18} height={18} /></div>
+          <div className="quest-body"><div className="qt">Journal one feeling</div><div className="qs">Any length</div></div>
+          <span className="quest-reward">+40</span>
+        </div>
+      </div>
+
+      <div className="label" style={{ margin: '24px 0 10px', paddingLeft: 4 }}>Groundy</div>
+      <button onClick={onCustomize} style={{ width: '100%', padding: 14, background: 'linear-gradient(135deg, #ECFDF5, #FFFBF4)', border: '1px solid #A7F3D0', borderRadius: 20, display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left' }}>
+        <Orb size={50} theme={state.wardrobe.theme} hat={state.wardrobe.hat} accessory={state.wardrobe.accessory} level={state.level} float={false} />
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--ink-800)' }}>Open closet</div>
+          <div style={{ fontSize: 11, color: '#065F46', marginTop: 2 }}>3 new items unlocked at Level {state.level}</div>
+        </div>
+        <div style={{ padding: '4px 10px', background: '#10B981', color: '#fff', borderRadius: 999, fontSize: 10, fontWeight: 800, letterSpacing: '0.04em' }}>NEW</div>
+      </button>
+
+      <button onClick={onSettings} style={{ width: '100%', padding: 14, background: '#fff', border: '1px solid var(--line)', borderRadius: 20, display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', marginTop: 8 }}>
+        <div style={{ width: 44, height: 44, borderRadius: 14, background: 'var(--ink-50)', color: 'var(--ink-600)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon.settings width={20} height={20} />
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-800)' }}>Settings & safety</div>
+          <div style={{ fontSize: 11, color: 'var(--ink-500)' }}>Privacy, trusted contacts, device</div>
+        </div>
+        <Icon.chevronR width={16} height={16} style={{ color: 'var(--ink-400)' }} />
+      </button>
+    </div>
+  );
+}
+
+/* -- Customize / Store -- */
+function CustomizeView({ onBack, state }) {
+  const [theme, setTheme] = React.useState(state.wardrobe.theme);
+  const [hat, setHat] = React.useState(state.wardrobe.hat);
+  const [accessory, setAccessory] = React.useState(state.wardrobe.accessory);
+  const [tab, setTab] = React.useState('themes');
+  const [justBought, setJustBought] = React.useState(null);
+
+  const level = state.level;
+  const themes = [
+    { id: 'mint',     name: 'Fresh Mint',   price: 0,   minLvl: 1 },
+    { id: 'peach',    name: 'Soft Peach',   price: 200, minLvl: 1 },
+    { id: 'sky',      name: 'Sky',          price: 350, minLvl: 2 },
+    { id: 'lavender', name: 'Lavender',     price: 500, minLvl: 3 },
+    { id: 'amber',    name: 'Golden Hour',  price: 700, minLvl: 4 },
+    { id: 'moss',     name: 'Forest Moss',  price: 1000,minLvl: 5 },
+  ];
+  const hats = [
+    { id: null,       name: 'No hat',    price: 0,   minLvl: 1 },
+    { id: 'flower',   name: 'Flower crown', price: 250, minLvl: 2 },
+    { id: 'beanie',   name: 'Cozy beanie', price: 400, minLvl: 3 },
+    { id: 'leaf',     name: 'Tiny leaf', price: 300, minLvl: 2 },
+    { id: 'crown',    name: 'Royal crown', price: 1200, minLvl: 6 },
+  ];
+  const accs = [
+    { id: null,         name: 'Nothing',    price: 0,   minLvl: 1 },
+    { id: 'scarf',      name: 'Red scarf',  price: 300, minLvl: 2 },
+    { id: 'bowtie',     name: 'Bowtie',     price: 450, minLvl: 3 },
+    { id: 'headphones', name: 'Headphones', price: 800, minLvl: 4 },
+  ];
+
+  const items = tab === 'themes' ? themes : tab === 'hats' ? hats : accs;
+  const selected = tab === 'themes' ? theme : tab === 'hats' ? hat : accessory;
+  const setSelected = tab === 'themes' ? setTheme : tab === 'hats' ? setHat : setAccessory;
+  const ownedSet = state.wardrobe.owned[tab];
+
+  const tryBuy = (item) => {
+    const owned = ownedSet.includes(item.id ?? 'none');
+    const unlocked = level >= item.minLvl;
+    if (!unlocked) return;
+    if (owned) { setSelected(item.id); state.setWardrobeField(tab, item.id); return; }
+    if (state.sparks < item.price) return;
+    // Purchase
+    state.setSparks(s => s - item.price);
+    state.addOwned(tab, item.id ?? 'none');
+    setSelected(item.id);
+    state.setWardrobeField(tab, item.id);
+    setJustBought(item.id ?? 'none');
+    setTimeout(() => setJustBought(null), 1800);
+  };
+
+  return (
+    <div className="ph-body fade-in" style={{ padding: '52px 20px 0' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
+        <button onClick={onBack} style={{ width: 36, height: 36, borderRadius: '50%', background: '#fff', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon.chevronL width={18} height={18} />
+        </button>
+        <div>
+          <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>Groundy Closet</h1>
+          <div style={{ fontSize: 11, color: 'var(--ink-500)', marginTop: 2 }}>Level {level} · unlocks at every level-up</div>
+        </div>
+        <span className="pill amber" style={{ marginLeft: 'auto' }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 6h6l-5 5 2 9-7-4-7 4 2-9-5-5h6z"/></svg>
+          {state.sparks}
+        </span>
+      </div>
+
+      <div className="customize-stage">
+        <div className="bg-ring ring-3" />
+        <div className="bg-ring ring-2" />
+        <div className="bg-ring ring-1" />
+        <Orb size={170} mood="happy" theme={theme} hat={hat} accessory={accessory} level={level} />
+      </div>
+
+      {/* Tabs */}
+      <div style={{ display: 'flex', gap: 6, background: 'var(--ink-50)', borderRadius: 14, padding: 4, margin: '6px 0 14px' }}>
+        {[['themes','Themes'],['hats','Hats'],['accs','Accessories']].map(([id, label]) => (
+          <button key={id} onClick={() => setTab(id)}
+            style={{
+              flex: 1, padding: '8px 10px', borderRadius: 10, border: 0,
+              fontSize: 12, fontWeight: 700, letterSpacing: '0.01em',
+              background: tab === id ? '#fff' : 'transparent',
+              color: tab === id ? 'var(--ink-800)' : 'var(--ink-500)',
+              boxShadow: tab === id ? '0 2px 6px rgba(0,0,0,0.06)' : 'none',
+              transition: 'all 0.2s',
+            }}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="wardrobe-grid">
+        {items.map(i => {
+          const owned = ownedSet.includes(i.id ?? 'none');
+          const unlocked = level >= i.minLvl;
+          const isActive = selected === i.id;
+          const canAfford = state.sparks >= i.price;
+          return (
+            <button key={String(i.id)} onClick={() => tryBuy(i)}
+              className={`ward-item ${!unlocked ? 'locked' : ''}`}
+              style={{
+                borderColor: isActive ? '#34D399' : 'var(--line)',
+                borderWidth: isActive ? 2 : 1,
+                position: 'relative',
+                opacity: (!unlocked || (!owned && !canAfford)) ? 0.7 : 1,
+              }}>
+              {isActive && (
+                <div style={{ position: 'absolute', top: 6, left: 6, width: 18, height: 18, borderRadius: '50%', background: '#10B981', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2 }}>
+                  <Icon.check width={10} height={10} />
+                </div>
+              )}
+              {justBought === (i.id ?? 'none') && (
+                <div style={{ position: 'absolute', top: -8, right: -8, padding: '3px 8px', background: '#FEF3C7', color: '#92400E', borderRadius: 999, fontSize: 9, fontWeight: 800, border: '1px solid #FCD34D', zIndex: 3 }}>NEW!</div>
+              )}
+              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+                {tab === 'themes' && <Orb size={60} theme={i.id} float={false} />}
+                {tab === 'hats' && <Orb size={60} theme={theme} hat={i.id} float={false} />}
+                {tab === 'accs' && <Orb size={60} theme={theme} accessory={i.id} float={false} />}
+                {!unlocked && (
+                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(255,251,244,0.78)', borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+                    <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#fff', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink-500)' }}>
+                      <Icon.lock width={11} height={11} />
+                    </div>
+                    <div style={{ fontSize: 9, fontWeight: 800, color: 'var(--ink-600)', letterSpacing: '0.04em' }}>LVL {i.minLvl}</div>
+                  </div>
+                )}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', marginTop: 4 }}>
+                <span className="ward-name">{i.name}</span>
+                <span className="ward-price" style={{
+                  color: owned ? '#10B981' : !unlocked ? 'var(--ink-400)' : !canAfford ? 'var(--ink-400)' : '#B45309'
+                }}>
+                  {owned ? '✓ owned' : `${i.price} ♦`}
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={{ marginTop: 18, padding: 14, background: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)', border: '1px solid #FDE68A', borderRadius: 18, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ width: 36, height: 36, borderRadius: 12, background: '#FBBF24', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 6h6l-5 5 2 9-7-4-7 4 2-9-5-5h6z"/></svg>
+        </div>
+        <div style={{ flex: 1, fontSize: 12, color: '#78350F', lineHeight: 1.4 }}>
+          <b style={{ fontSize: 12.5 }}>How to earn gems</b><br/>
+          Daily check-in +50 · Journal entry +40 · Streak day +25 · SOS recovery +30
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* -- Settings -- */
+function SettingsView({ onBack }) {
+  const rows = [
+    { g: 'Privacy', items: [
+      ['Biometric lock', 'On'],
+      ['On-device processing only', 'On'],
+      ['Export my data', '→'],
+      ['Delete everything', '⚠️'],
+    ]},
+    { g: 'Safety', items: [
+      ['Trusted contact', 'Mom'],
+      ['Crisis escalation', '988 (US)'],
+      ['Parental mode', 'Off'],
+    ]},
+    { g: 'Device', items: [
+      ['Apple Watch', 'Paired'],
+      ['Background sensing', 'Enabled'],
+      ['Battery budget', '<1%/day'],
+    ]},
+    { g: 'About', items: [
+      ['Version', '1.0.0 MVP'],
+      ['Not a medical device', 'ℹ️'],
+    ]},
+  ];
+  return (
+    <div className="ph-body fade-in" style={{ padding: '52px 20px 0' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8, marginBottom: 20 }}>
+        <button onClick={onBack} style={{ width: 36, height: 36, borderRadius: '50%', background: '#fff', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon.chevronL width={18} height={18} />
+        </button>
+        <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>Settings & safety</h1>
+      </div>
+      {rows.map((g, gi) => (
+        <div key={gi} style={{ marginBottom: 18 }}>
+          <div className="label" style={{ marginBottom: 8, paddingLeft: 4 }}>{g.g}</div>
+          <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, overflow: 'hidden' }}>
+            {g.items.map(([k, v], i) => (
+              <div key={i} style={{ padding: '14px 16px', display: 'flex', justifyContent: 'space-between', borderBottom: i < g.items.length - 1 ? '1px solid var(--line)' : 'none', fontSize: 13 }}>
+                <span style={{ color: 'var(--ink-700)' }}>{k}</span>
+                <span style={{ color: 'var(--ink-500)', fontFamily: 'var(--mono)', fontSize: 12 }}>{v}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* -- SOS Menu -- */
+function SOSMenu({ onClose, onPick }) {
+  return (
+    <div className="sos-screen fade-in">
+      <div className="sos-head">
+        <button className="sos-back" onClick={onClose}><Icon.chevronL width={20} height={20}/></button>
+        <span className="sos-pill">Intervention</span>
+      </div>
+      <div style={{ textAlign: 'center', marginBottom: 28 }}>
+        <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(99,102,241,0.15)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--indigo-400)' }}>
+          <Icon.shield width={32} height={32} />
+        </div>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: '#fff', margin: 0, letterSpacing: '-0.01em' }}>I'm right here.</h2>
+        <p style={{ fontSize: 13, color: 'var(--ink-300)', margin: '8px 0 0', maxWidth: 260, marginLeft: 'auto', marginRight: 'auto' }}>High arousal detected. Pick what sounds doable in this moment.</p>
+      </div>
+      <button className="sos-option" onClick={() => onPick('breathe')}>
+        <div className="sos-option-icon" style={{ background: 'rgba(56,189,248,0.2)', color: 'var(--sky-300)' }}><Icon.wind width={22} height={22}/></div>
+        <div className="sos-option-body"><div className="t">Breathe with me</div><div className="s">4 · 7 · 8 pattern · 90 seconds</div></div>
+        <Icon.chevronR width={18} height={18} style={{ color: 'var(--ink-300)' }} />
+      </button>
+      <button className="sos-option" onClick={() => onPick('dots')}>
+        <div className="sos-option-icon" style={{ background: 'rgba(99,102,241,0.2)', color: 'var(--indigo-400)' }}><Icon.grid width={22} height={22}/></div>
+        <div className="sos-option-body"><div className="t">Focus Dots</div><div className="s">Visual pattern · quiets racing thoughts</div></div>
+        <Icon.chevronR width={18} height={18} style={{ color: 'var(--ink-300)' }} />
+      </button>
+      <button className="sos-option" onClick={() => onPick('cold')}>
+        <div className="sos-option-icon" style={{ background: 'rgba(244,63,94,0.15)', color: '#FB7185' }}><Icon.drop width={22} height={22}/></div>
+        <div className="sos-option-body"><div className="t">Cold reset</div><div className="s">Splash water · vagus nerve</div></div>
+        <Icon.chevronR width={18} height={18} style={{ color: 'var(--ink-300)' }} />
+      </button>
+      <button className="sos-option" onClick={() => onPick('contact')}>
+        <div className="sos-option-icon" style={{ background: 'rgba(16,185,129,0.15)', color: '#34D399' }}><Icon.heart width={22} height={22}/></div>
+        <div className="sos-option-body"><div className="t">Text Mom</div><div className="s">Your trusted contact · pre-filled</div></div>
+        <Icon.chevronR width={18} height={18} style={{ color: 'var(--ink-300)' }} />
+      </button>
+    </div>
+  );
+}
+
+/* -- SOS Breath -- */
+function SOSBreath({ onResolved }) {
+  const [phase, setPhase] = useState('Inhale');
+  useEffect(() => {
+    const cycle = () => {
+      setPhase('Inhale');
+      setTimeout(() => setPhase('Hold'), 4000);
+      setTimeout(() => setPhase('Exhale'), 7000);
+    };
+    cycle();
+    const id = setInterval(cycle, 11000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="sos-screen fade-in">
+      <div className="sos-head">
+        <button className="sos-back" onClick={onResolved}><Icon.chevronL width={20} height={20}/></button>
+        <span className="sos-pill">Breathing · 4·7·8</span>
+      </div>
+      <div className="breath-stage">
+        <div className="breath-circle">
+          <div className="breath-blob" style={{
+            width: phase === 'Inhale' || phase === 'Hold' ? 240 : 100,
+            height: phase === 'Inhale' || phase === 'Hold' ? 240 : 100,
+          }} />
+          <div className="breath-blob" style={{
+            width: phase === 'Inhale' || phase === 'Hold' ? 180 : 80,
+            height: phase === 'Inhale' || phase === 'Hold' ? 180 : 80,
+            background: 'radial-gradient(circle, rgba(186,230,253,0.6), rgba(56,189,248,0.2))',
+          }} />
+          <div className="breath-label">{phase}</div>
+        </div>
+      </div>
+      <button className="btn-primary blue" onClick={onResolved} style={{ marginBottom: 20 }}>I feel grounded</button>
+    </div>
+  );
+}
+
+/* -- SOS Dots -- */
+function SOSDots({ onResolved }) {
+  const [grid, setGrid] = useState(() => Array(9).fill(false).map((_,i) => i < 4));
+  const [level, setLevel] = useState(1);
+  useEffect(() => {
+    const g = Array(9).fill(false);
+    let count = 0;
+    while (count < 4) { const i = Math.floor(Math.random() * 9); if (!g[i]) { g[i] = true; count++; } }
+    setGrid(g);
+  }, [level]);
+  const tap = (i) => {
+    if (!grid[i]) return;
+    const ng = [...grid]; ng[i] = false; setGrid(ng);
+    if (ng.every(c => !c)) {
+      if (level < 3) setTimeout(() => setLevel(l => l + 1), 400);
+      else setTimeout(onResolved, 600);
+    }
+  };
+  return (
+    <div className="sos-screen fade-in">
+      <div className="sos-head">
+        <button className="sos-back" onClick={onResolved}><Icon.chevronL width={20} height={20}/></button>
+        <span className="sos-pill">Focus Dots · Round {level}/3</span>
+      </div>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 8px' }}>Clear the pattern</h3>
+        <p style={{ fontSize: 12, color: 'var(--ink-300)', textAlign: 'center', margin: '0 0 32px', maxWidth: 260 }}>Tap the glowing tiles. Your brain can't ruminate while solving this.</p>
+        <div className="dots-grid">
+          {grid.map((a, i) => (
+            <button key={i} onClick={() => tap(i)} className={`dot-tile ${a ? 'active' : ''}`} />
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 6, marginTop: 32 }}>
+          {[1,2,3].map(l => <div key={l} style={{ width: 8, height: 8, borderRadius: '50%', background: l <= level ? 'var(--sky-400)' : 'rgba(255,255,255,0.15)' }} />)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* -- SOS Cold -- */
+function SOSCold({ onResolved }) {
+  const [step, setStep] = useState(1);
+  return (
+    <div className="sos-screen fade-in">
+      <div className="sos-head">
+        <button className="sos-back" onClick={onResolved}><Icon.chevronL width={20} height={20}/></button>
+        <span className="sos-pill">Cold reset</span>
+      </div>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+        <div style={{ width: 128, height: 128, borderRadius: '50%', background: 'rgba(99,102,241,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 28, color: 'var(--indigo-400)', position: 'relative' }}>
+          <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '3px solid rgba(99,102,241,0.3)', animation: 'pulseRing 2s ease-out infinite' }} />
+          <Icon.drop width={48} height={48} />
+        </div>
+        {step === 1 ? (
+          <>
+            <h2 style={{ color: '#fff', fontSize: 22, fontWeight: 700, margin: '0 0 12px' }}>Walk to a sink.</h2>
+            <p style={{ color: 'var(--ink-300)', fontSize: 13, margin: '0 32px 32px' }}>I'll wait right here. Take your time.</p>
+            <button className="btn-primary" style={{ background: 'var(--indigo-500)', maxWidth: 240 }} onClick={() => setStep(2)}>I'm at a sink</button>
+          </>
+        ) : (
+          <>
+            <h2 style={{ color: '#fff', fontSize: 22, fontWeight: 700, margin: '0 0 12px' }}>Splash cold water.</h2>
+            <p style={{ color: 'var(--ink-300)', fontSize: 13, margin: '0 32px 32px' }}>Onto your face, or hold an ice cube to your wrist. This activates your vagus nerve and lowers your heart rate naturally.</p>
+            <button className="btn-primary blue" style={{ maxWidth: 240 }} onClick={onResolved}>I feel calmer</button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* -- SOS Contact -- */
+function SOSContact({ onResolved }) {
+  return (
+    <div className="sos-screen fade-in">
+      <div className="sos-head">
+        <button className="sos-back" onClick={onResolved}><Icon.chevronL width={20} height={20}/></button>
+        <span className="sos-pill">Trusted contact</span>
+      </div>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+        <div style={{ width: 88, height: 88, borderRadius: '50%', background: 'linear-gradient(135deg, #34D399, #10B981)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 32, fontWeight: 700, marginBottom: 16 }}>M</div>
+        <h2 style={{ color: '#fff', fontSize: 22, fontWeight: 700, margin: '0 0 4px' }}>Text Mom?</h2>
+        <p style={{ color: 'var(--ink-300)', fontSize: 13, margin: '0 32px 20px' }}>Pre-filled. No drama. You're in control.</p>
+        <div style={{ background: 'rgba(255,255,255,0.06)', padding: 16, borderRadius: 16, margin: '0 24px 24px', fontSize: 13, color: 'var(--ink-200)', fontStyle: 'italic', textAlign: 'left', border: '1px solid rgba(255,255,255,0.1)' }}>
+          "Hey — having a rough moment. Can you call me when you're free? No emergency."
+        </div>
+        <button className="btn-primary" style={{ background: '#10B981', maxWidth: 240, marginBottom: 10 }} onClick={onResolved}>Send message</button>
+        <button className="btn-secondary" style={{ color: 'var(--ink-300)' }} onClick={onResolved}>Not this time</button>
+      </div>
+    </div>
+  );
+}
+
+/* -- Scenario 2D animated -- */
+function ScenarioView({ onClose }) {
+  const [step, setStep] = useState(0);
+  const steps = [
+    { title: 'Baseline calm', desc: 'Maya walks to her midterm. HR 68bpm. Groundy shows calm.', color: '#38BDF8', mood: 'calm' },
+    { title: 'Spike detected', desc: 'HR climbs to 112. HRV drops. CalmScore crosses the −20 threshold.', color: '#FB923C', mood: 'anxious' },
+    { title: 'Soft prompt', desc: 'Haptic tap. "Want a 90-second reset?" She taps yes.', color: '#F43F5E', mood: 'anxious' },
+    { title: 'Intervention', desc: 'Focus Dots round 1. Breathing entrains. HR starts falling.', color: '#6366F1', mood: 'calm' },
+    { title: 'Returned', desc: 'HR back to 74. Groundy softly glows. Auto-logged. +30 Sparks.', color: '#10B981', mood: 'happy' },
+  ];
+  useEffect(() => {
+    const id = setInterval(() => setStep(s => (s + 1) % steps.length), 3500);
+    return () => clearInterval(id);
+  }, []);
+  const s = steps[step];
+  // simulated HR trace
+  const traceData = [68, 72, 78, 88, 98, 112, 108, 104, 96, 88, 80, 76, 74];
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #0B1120 0%, #1E3A8A 100%)', padding: '52px 20px 20px', zIndex: 50, color: '#fff', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+        <button onClick={onClose} style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: 0, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon.chevronL width={20} height={20} />
+        </button>
+        <span className="sos-pill">Scenario · Maya 9:17am</span>
+      </div>
+
+      {/* 2D animated stage */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around' }}>
+        {/* Orb */}
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', height: 200 }}>
+          <div style={{ position: 'absolute', width: 240, height: 240, borderRadius: '50%', background: `radial-gradient(circle, ${s.color}33, transparent 70%)`, transition: 'background 1s' }} />
+          <Orb size={140} mood={s.mood} />
+        </div>
+
+        {/* HR trace */}
+        <div style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.06)', borderRadius: 20, border: '1px solid rgba(255,255,255,0.1)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Heart rate</span>
+            <span style={{ fontSize: 18, fontWeight: 700, color: s.color, transition: 'color 0.5s' }}>
+              {step === 0 ? '68' : step === 1 ? '112' : step === 2 ? '108' : step === 3 ? '88' : '74'} bpm
+            </span>
+          </div>
+          <svg viewBox="0 0 300 60" style={{ width: '100%', height: 60 }}>
+            <defs>
+              <linearGradient id="traceGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="45%" stopColor="#F43F5E" />
+                <stop offset="100%" stopColor="#10B981" />
+              </linearGradient>
+            </defs>
+            <polyline
+              points={traceData.slice(0, Math.max(2, (step + 1) * 3)).map((v, i) => `${i * 25},${60 - (v - 60) * 0.8}`).join(' ')}
+              fill="none" stroke="url(#traceGrad)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            />
+            <circle cx={Math.min((step + 1) * 3 - 1, traceData.length - 1) * 25} cy={60 - (traceData[Math.min((step + 1) * 3 - 1, traceData.length - 1)] - 60) * 0.8} r="4" fill={s.color} />
+          </svg>
+        </div>
+
+        {/* Narrative card */}
+        <div style={{ width: '100%', padding: 20, background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(12px)', borderRadius: 20, border: '1px solid rgba(255,255,255,0.15)', boxShadow: `0 20px 40px ${s.color}33`, transition: 'box-shadow 0.6s' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+            <div style={{ width: 10, height: 10, borderRadius: '50%', background: s.color, boxShadow: `0 0 12px ${s.color}`, transition: 'all 0.5s' }} />
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Step {step + 1} of {steps.length}</span>
+          </div>
+          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 6 }}>{s.title}</div>
+          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 1.5 }}>{s.desc}</div>
+        </div>
+
+        {/* Progress dots */}
+        <div style={{ display: 'flex', gap: 8 }}>
+          {steps.map((_, i) => (
+            <div key={i} style={{ width: i === step ? 20 : 6, height: 6, borderRadius: 4, background: i === step ? '#fff' : 'rgba(255,255,255,0.3)', transition: 'width 0.4s' }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =========================
+   MAIN APP
+========================= */
+
+const SCREENS = [
+  { id: 'onb-welcome', g: 'Onboarding', name: 'Welcome' },
+  { id: 'onb-name',    g: 'Onboarding', name: 'Name' },
+  { id: 'onb-tier',    g: 'Onboarding', name: 'Device tier' },
+  { id: 'onb-trust',   g: 'Onboarding', name: 'Privacy pact' },
+  { id: 'home',        g: 'Home',       name: 'Home · Tier 3' },
+  { id: 'home-t1',     g: 'Home',       name: 'Home · Phone only' },
+  { id: 'home-petted', g: 'Home',       name: 'Home · Groundy reacting' },
+  { id: 'diary',       g: 'Diary',      name: 'Diary · entries' },
+  { id: 'diary-empty', g: 'Diary',      name: 'Diary · empty state' },
+  { id: 'voice',       g: 'Diary',      name: 'Voice recording' },
+  { id: 'checkin',     g: 'Check-in',   name: 'Daily check-in' },
+  { id: 'checkin-done',g: 'Check-in',   name: 'Check-in · rewarded' },
+  { id: 'coach',       g: 'Coach',      name: 'Coach · conversation' },
+  { id: 'journey',     g: 'Journey',    name: 'Journey · progress' },
+  { id: 'customize',   g: 'Journey',    name: 'Groundy wardrobe' },
+  { id: 'settings',    g: 'Journey',    name: 'Settings & safety' },
+  { id: 'sos-menu',    g: 'SOS',        name: 'SOS · menu' },
+  { id: 'sos-breath',  g: 'SOS',        name: 'SOS · breathing' },
+  { id: 'sos-dots',    g: 'SOS',        name: 'SOS · focus dots' },
+  { id: 'sos-cold',    g: 'SOS',        name: 'SOS · cold reset' },
+  { id: 'sos-contact', g: 'SOS',        name: 'SOS · trusted contact' },
+  { id: 'scenario',    g: 'Scenario',   name: 'Day in the life' },
+];
+
+function App() {
+  const [current, setCurrent] = useState(() => {
+    try { return localStorage.getItem('grounded-screen') || 'home'; } catch { return 'home'; }
+  });
+  const [tier, setTier] = useState('tier3');
+  const [sparks, setSparks] = useState(1240);
+  const [streak, setStreak] = useState(12);
+  const [justEarned, setJustEarned] = useState(false);
+  const [earnedAmount, setEarnedAmount] = useState(50);
+  // Level derived from streak (every 4 days = +1 level, max 10)
+  const level = Math.min(10, Math.max(1, Math.floor(streak / 3) + 1));
+
+  // Wardrobe: what's equipped + what's owned per category
+  const [wardrobe, setWardrobe] = useState({
+    theme: 'mint', hat: null, accessory: null,
+    owned: {
+      themes: ['mint', 'peach'],
+      hats:   ['none', 'flower'],
+      accs:   ['none'],
+    },
+  });
+  const setWardrobeField = (tab, value) => {
+    setWardrobe(w => {
+      if (tab === 'themes') return { ...w, theme: value };
+      if (tab === 'hats')   return { ...w, hat: value };
+      if (tab === 'accs')   return { ...w, accessory: value };
+      return w;
+    });
+  };
+  const addOwned = (tab, value) => {
+    setWardrobe(w => ({ ...w, owned: { ...w.owned, [tab]: [...w.owned[tab], value] } }));
+  };
+
+  const [entries] = useState([
+    { id: 1, type: 'audio', title: 'Voice note', time: 'Yesterday · 8:30pm', duration: '2:14',
+      summary: "Pre-midterm spiral. Named the worry (failing the class, not disappointing mom). Felt smaller after naming it. Tried 4-7-8 breathing; HR down from 104 to 82.",
+      tags: ['#school', '#coping win'] },
+    { id: 2, type: 'system', title: 'SOS resolved · Focus Dots', time: 'Tuesday · 9:19am', duration: '2m',
+      summary: "High arousal detected while walking to campus. Completed Focus Dots (3 rounds). Returned to baseline. Pattern: third Tuesday spike in a row.",
+      tags: ['#SOS recovery', '#pattern'] },
+    { id: 3, type: 'audio', title: 'Voice note', time: 'Monday · 10:15pm', duration: '0:47',
+      summary: "Sunday night dread — noticed it arrives around 9pm. Not about anything specific. Just the shape of the week ahead.",
+      tags: ['#sunday dread'] },
+  ]);
+
+  useEffect(() => { try { localStorage.setItem('grounded-screen', current); } catch {} }, [current]);
+
+  const state = {
+    tier, setTier, sparks, setSparks, streak, setStreak, entries,
+    level, wardrobe, setWardrobeField, addOwned,
+  };
+
+  const next = () => { const i = SCREENS.findIndex(s => s.id === current); setCurrent(SCREENS[(i + 1) % SCREENS.length].id); };
+  const prev = () => { const i = SCREENS.findIndex(s => s.id === current); setCurrent(SCREENS[(i - 1 + SCREENS.length) % SCREENS.length].id); };
+
+  const handleCheckInDone = () => {
+    setSparks(s => s + 50);
+    setJustEarned(true);
+    setCurrent('journey');
+    setTimeout(() => setJustEarned(false), 3500);
+  };
+
+  const currentScreen = SCREENS.find(s => s.id === current);
+
+  // Which bottom nav tab lights up?
+  const navTab = ['home','home-t1','home-petted'].includes(current) ? 'home'
+    : ['diary','diary-empty','voice'].includes(current) ? 'diary'
+    : ['coach'].includes(current) ? 'coach'
+    : ['journey','customize','settings'].includes(current) ? 'journey'
+    : null;
+  const showBottomNav = navTab !== null;
+
+  const renderScreen = () => {
+    // Force tier for tier-specific screens
+    const localState = current === 'home-t1' ? { ...state, tier: 'tier1' } : current === 'home' ? { ...state, tier: 'tier3' } : state;
+    switch (current) {
+      case 'onb-welcome': return <OnbWelcome onNext={() => setCurrent('onb-name')} />;
+      case 'onb-name':    return <OnbName onNext={() => setCurrent('onb-tier')} />;
+      case 'onb-tier':    return <OnbTier onNext={() => setCurrent('onb-trust')} />;
+      case 'onb-trust':   return <OnbTrust onNext={() => setCurrent('home')} />;
+      case 'home':
+      case 'home-t1':
+      case 'home-petted':
+        return <HomeView state={localState} setTab={setCurrent} onSOS={() => setCurrent('sos-menu')} onSim={() => setCurrent('scenario')} />;
+      case 'diary':       return <DiaryView state={state} onNewVoice={() => setCurrent('voice')} />;
+      case 'diary-empty': return <DiaryView state={{ ...state, entries: [] }} onNewVoice={() => setCurrent('voice')} />;
+      case 'voice':       return <VoiceView onDone={() => setCurrent('diary')} />;
+      case 'checkin':     return <CheckInView onComplete={handleCheckInDone} />;
+      case 'checkin-done':return <JourneyView state={state} onCustomize={() => setCurrent('customize')} onSettings={() => setCurrent('settings')} justEarned={true} />;
+      case 'coach':       return <CoachView state={state} />;
+      case 'journey':     return <JourneyView state={state} onCustomize={() => setCurrent('customize')} onSettings={() => setCurrent('settings')} justEarned={justEarned} />;
+      case 'customize':   return <CustomizeView onBack={() => setCurrent('journey')} state={state} />;
+      case 'settings':    return <SettingsView onBack={() => setCurrent('journey')} />;
+      case 'sos-menu':    return <SOSMenu onClose={() => setCurrent('home')} onPick={(m) => setCurrent('sos-' + m)} />;
+      case 'sos-breath':  return <SOSBreath onResolved={() => setCurrent('home')} />;
+      case 'sos-dots':    return <SOSDots onResolved={() => setCurrent('home')} />;
+      case 'sos-cold':    return <SOSCold onResolved={() => setCurrent('home')} />;
+      case 'sos-contact': return <SOSContact onResolved={() => setCurrent('home')} />;
+      case 'scenario':    return <ScenarioView onClose={() => setCurrent('home')} />;
+      default: return null;
+    }
+  };
+
+  const groups = useMemo(() => {
+    const g = {};
+    SCREENS.forEach(s => { g[s.g] = g[s.g] || []; g[s.g].push(s); });
+    return g;
+  }, []);
+
+  return (
+    <div className="proto-shell">
+      <aside className="sidebar">
+        <div className="sb-logo"><div className="sb-logo-mark" /><span>Grounded</span></div>
+        <a className="sb-back" href="index.html">← Back to case study</a>
+        {Object.entries(groups).map(([g, items]) => (
+          <div key={g} className="sb-group">
+            <h4>{g}</h4>
+            {items.map((s, i) => (
+              <div key={s.id} className={`sb-item ${current === s.id ? 'active' : ''}`} onClick={() => setCurrent(s.id)}>
+                <span className="sb-num">{String(SCREENS.indexOf(s) + 1).padStart(2, '0')}</span>
+                <span>{s.name}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </aside>
+      <main className="stage">
+        <div className="stage-head">
+          <div>
+            <div className="eyebrow">{currentScreen?.g}</div>
+            <h1>{currentScreen?.name}</h1>
+          </div>
+          <div className="meta">
+            Screen {SCREENS.indexOf(currentScreen) + 1} / {SCREENS.length}<br/>
+            <span style={{ color: 'var(--ink-300)' }}>iPhone 14 · 390×844</span>
+          </div>
+        </div>
+        <div className="stage-body">
+          <button className="phone-nav" onClick={prev}><Icon.chevronL width={18} height={18}/></button>
+          <PhoneFrame>
+            {renderScreen()}
+            {showBottomNav && current !== 'scenario' && (
+              <BottomNav
+                active={navTab}
+                onChange={(t) => {
+                  if (t === 'home') setCurrent('home');
+                  else if (t === 'diary') setCurrent('diary');
+                  else if (t === 'coach') setCurrent('coach');
+                  else if (t === 'journey') setCurrent('journey');
+                }}
+                onFab={() => setCurrent('checkin')}
+              />
+            )}
+          </PhoneFrame>
+          <button className="phone-nav" onClick={next}><Icon.chevronR width={18} height={18}/></button>
+        </div>
+        <p style={{ marginTop: 32, fontSize: 12, color: 'var(--ink-400)', textAlign: 'center', maxWidth: 480 }}>
+          Use arrows or sidebar to navigate · current position is saved · every screen state is live & interactive
+        </p>
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
